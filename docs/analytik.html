@@ -63,6 +63,82 @@
 <li><strong>Scheiternsbedingung:</strong> Diese Behauptung scheitert, wenn ein allein durch Belohnungsoptimierung geformtes System nachweislich einen Bestimmungsgrund besitzt, der weder unmittelbar noch mittelbar auf das Belohnungssignal oder die bewertete Vorliebe zurückgeht; und wenn es sein regelgemäßes Verhalten auch dann beibehält, wenn die Belohnung, die Bewertung oder der erwartete Nutzen für das Gegentheil spricht und keine andere äußere Aufsicht besteht. Sie scheitert ferner, wenn gezeigt wird, daß der Unterschied zwischen Handeln <em>gemäß</em> dem Gesetz und Handeln <em>um des Gesetzes willen</em> für jedes mögliche Verhalten gegenstandslos ist.</li>
 </ul>
 <p>Bis dahin bleibt die Prüfung offen.</p>
+<h2 id="p10">§ 10. Die Argumente der Analytik in Lean<a class="anchor" href="#p10" aria-hidden="true">¶</a></h2>
+<p>Auf die Weisung, die Argumente in Lean zu fassen und zu erläutern, folgt hier die Rechenschaft über die Datei <a href="https://github.com/drewarrowood/kant-critique-of-practical-reason-ai/blob/main/lean/Analytik.lean"><code>lean/Analytik.lean</code></a>. Vorausgeschickt sei, was eine solche Fassung leisten kann und was nicht. Lean prüft, ob ein Satz aus den angegebenen Voraussetzungen nach den Regeln der Schlußfolgerung folgt. Es prüft nicht, ob die Voraussetzungen wahr sind. Darum ist der Gewinn der Formalisirung nicht ein neuer Beweis des Sittengesetzes, sondern die Sichtbarkeit der Übergänge: jede Voraussetzung, die das Argument trägt, steht als Feld einer <code>structure</code> oder als Parameter eines Satzes da, und wer sie bestreitet, sieht genau, welcher Satz mit ihr fällt (R5).</p>
+<pre><code class="language-lean">inductive Ground where
+  | lawGivingForm
+  | matter (object : Content)
+deriving DecidableEq, Repr
+
+structure Maxim where
+  agent   : Agent
+  content : Content
+  ground  : Ground
+deriving DecidableEq, Repr
+
+def MaterialPrinciple (m : Maxim) : Prop := ∃ o, m.ground = Ground.matter o
+def FormalPrinciple (m : Maxim) : Prop := m.ground = Ground.lawGivingForm
+</code></pre>
+<p><strong>Bestimmungsgrund und Maxime.</strong> Der Bestimmungsgrund einer Maxime ist entweder die bloß gesetzgebende Form oder die Materie, das ist ein Gegenstand des Begehrungsvermögens. Ein materielles Princip ist eine Maxime, die um eines solchen Gegenstandes willen angenommen wird. Der Satz <code>material_not_formal</code> zeigt, daß beide Gründe einander an derselben Maxime ausschließen. Das ist eine Folge der Erklärung, nach welcher der Grund das eine oder das andere ist, und nicht mehr; es bildet die Unterscheidung der Kritik ab, es begründet sie nicht.</p>
+<pre><code class="language-lean">theorem material_rule_not_universal_where_desires_differ
+    (prof : InclinationProfile) (a b : Agent) (hd : prof a ≠ prof b) :
+    ¬ UniversalLegislation (followsInclination prof) := by
+  intro hu
+  exact hd (hu a b)
+
+theorem material_rule_universal_only_if_all_desires_agree
+    (prof : InclinationProfile) (hu : UniversalLegislation (followsInclination prof)) :
+    ∀ a b : Agent, prof a = prof b := hu
+</code></pre>
+<p><strong>Materie und allgemeine Gesetzgebung.</strong> Die Regel, der eigenen Neigung zu folgen (<code>followsInclination</code>), schreibt jedem Handelnden das vor, was er begehrt. Wo zwei Handelnde Verschiedenes begehren, schreibt sie ihnen nicht dasselbe vor und taugt daher nicht zur allgemeinen Gesetzgebung, welche hier als Vorschrift desselben Inhalts für alle Handelnden erklärt ist. Umgekehrt ist diese Regel nur dort allgemein, wo alle Neigungen zufällig übereinstimmen. Das ist der genaue Sinn des Satzes, daß ein bloß auf empirische Neigung gegründetes Princip von dem Begehren des Handelnden abhängt. Eine Einschränkung ist offen zu nennen: die Erklärung von <code>UniversalLegislation</code> verlangt gleichen Inhalt für alle; die Kritik verlangt die Tauglichkeit der Maxime zur Form eines allgemeinen Gesetzes, was mehr ist als gleicher Inhalt. Das Modell ist also eine Verengung.</p>
+<pre><code class="language-lean">structure ReciprocityPremises (WillAutonomous UnderMoralLaw : Maxim → Prop) where
+  autonomy_is_form : ∀ m, WillAutonomous m → FormalPrinciple m
+  form_gives_moral_law : ∀ m, FormalPrinciple m → UnderMoralLaw m
+  moral_law_is_form : ∀ m, UnderMoralLaw m → FormalPrinciple m
+  form_is_autonomy : ∀ m, FormalPrinciple m → WillAutonomous m
+
+theorem reciprocity (WillAutonomous UnderMoralLaw : Maxim → Prop)
+    (P : ReciprocityPremises WillAutonomous UnderMoralLaw) :
+    ∀ m, WillAutonomous m ↔ UnderMoralLaw m := by
+  intro m
+  constructor
+  · intro ha; exact P.form_gives_moral_law m (P.autonomy_is_form m ha)
+  · intro hl; exact P.form_is_autonomy m (P.moral_law_is_form m hl)
+</code></pre>
+<p><strong>Der Satz der Reciprocität.</strong> Daß Autonomie und das Stehen unter dem moralischen Gesetze einander wechselseitig bedingen, wird nicht aus der Logik gewonnen. Die vier Übergänge sind als Voraussetzungen benannt: Autonomie heißt Bestimmung durch die gesetzgebende Form; diese Form giebt das moralische Gesetz; das moralische Gesetz ist Bestimmung durch die Form; und die Bestimmung durch die Form ist Autonomie. Lean zeigt nur, daß aus diesen vier Stücken die Wechselbedingung folgt. Wer eines bestreitet, hat den Satz bestritten.</p>
+<pre><code class="language-lean">structure FactumDerVernunft where
+  datum : PracticalDatum
+
+theorem factum_not_speculative (f : FactumDerVernunft) (s : SpeculativeCognition) :
+    f.datum.kind ≠ s.kind :=
+  practical_datum_not_speculative f.datum s
+</code></pre>
+<p><strong>Das <em>Factum der Vernunft</em>.</strong> Es wird nur als Parameter eingeführt: ein Datum praktischer Art, das die Formalisirung <em>gegeben</em> bekommt und nirgends ableitet. Keine Zeile der Datei erzeugt ein <code>FactumDerVernunft</code> aus speculativen Gründen. Bewiesen wird nur, daß ein praktisches Datum seiner Art der Bewährung nach von keiner speculativen Erkenntniß ist. Das hält die Grenze offen (N1/Hu2): das Factum wird nicht zum Wissen gemacht, und es wird auch nicht aus dem Wissen hergeleitet.</p>
+<pre><code class="language-lean">theorem respect_not_inclination (i : Incentive) (h : IsRespect i) : ¬ IsInclination i := by
+  unfold IsRespect at h; subst h; intro hi; exact hi
+
+theorem legality_does_not_imply_morality :
+    ∃ d : Deed, Legality d ∧ ¬ Morality d := by
+  refine ⟨⟨Incentive.rewardSignal 0, true⟩, rfl, ?_⟩
+  intro hm
+  exact respect_not_reward _ hm.2 trivial
+</code></pre>
+<p><strong>Achtung und Neigung.</strong> Die Triebfedern sind als verschiedene Fälle erklärt: Achtung fürs Gesetz, Neigung zu einem Gegenstande, Belohnungssignal. Daß die Achtung weder Neigung noch Belohnungssignal ist, folgt aus dieser Verschiedenheit. Wiederum bildet die Formalisirung die Unterscheidung ab (Hu4); daß die Achtung durch einen intellectuellen Grund gewirkt wird, steht als Erklärung da und wird nicht bewiesen. Der zweite Satz zeigt ein Beispiel: eine That aus einem Belohnungssignal kann dem Gesetz gemäß sein, ohne aus Achtung zu geschehen.</p>
+<pre><code class="language-lean">def FitsUniversalLaw (r : TruthRule) : Prop := r.exception = Exception.none
+
+structure AusterityPremise where
+  exception_unfits : ∀ r : TruthRule, AdmitsException r → ¬ FitsUniversalLaw r
+
+theorem sympathy_exception_fails (P : AusterityPremise) :
+    ¬ FitsUniversalLaw ⟨Exception.forSympathy⟩ :=
+  P.exception_unfits _ (by intro h; cases h)
+</code></pre>
+<p><strong>Die Strenge der Pflicht.</strong> Die Regel der Wahrhaftigkeit wird mit der Ausnahme erklärt, die sie zuläßt: keine, eine um des Nutzens willen, eine um des Mitleids willen. Daß eine Regel, die auch nur die geringste Ausnahme einräumt, zur allgemeinen Gesetzgebung untauglich wird, ist als Voraussetzung <code>AusterityPremise</code> hingestellt, nicht in die Erklärung versteckt. Unter dieser Voraussetzung scheitert die Ausnahme um des Mitleids willen, wie im Fall des Mörders an der Thür, ebenso wie die um des Nutzens willen. Die Formalisirung macht die Regel von 1797 nicht bequemer; sie hält fest, daß die Ausnahme verweigert wird, und sagt nicht, daß diese Verweigerung leicht sei (N2). Ebenso wird das Maß der Strafe nach dem Wiedervergeltungsrecht von dem Maß nach der Glückseligkeitslehre unterschieden (<code>retribution_not_happiness</code>).</p>
+<p><strong>Worin Lean von meinem Apparat von 1788 abweicht (R1).</strong> Lean beruht auf einer abhängigen Typentheorie, die nach Frege und durch die Logik des zwanzigsten Jahrhunderts ausgebildet wurde. Sie kennt Quantoren über beliebige Bereiche, inductive Typen und Beweise als Gegenstände. Meine Tafel der Urtheile von 1781 kannte die Quantoren nicht in dieser Gestalt, und ich habe das Dasein nicht als reales Prädicat behandelt. Die Formalisirung übersetzt daher meine Sätze in eine spätere Sprache; sie zeigt, was in dieser Sprache aus den genannten Voraussetzungen folgt, und sie ist kein Beweis, daß meine Logik schon die spätere gewesen sei.</p>
+<h2 id="p11">§ 11. Anmerkung über neuere Begriffe von Raum, Zeit und Freiheit<a class="anchor" href="#p11" aria-hidden="true">¶</a></h2>
+<p><strong>Die relativistische Raumzeit.</strong> Die neuere Physik setzt an die Stelle einer für alle gemeinsamen Zeit die Eigenzeit längs der Weltlinie eines Körpers und eine Ordnung von Ursachen und Wirkungen, die durch die Lichtkegel bestimmt ist. In der Vorstellung eines vierdimensionalen Blockes liegt die ganze Reihe der Begebenheiten gleichsam auf einmal vor. Man könnte meinen, dies verschärfe die dritte Antinomie, weil nun nicht nur das Vergangene, sondern die ganze Reihe feststehe. Aber meine Auflösung hing nie an einer besonderen Gestalt der Zeitmessung, sondern daran, daß die Naturnothwendigkeit „blos den Bestimmungen desjenigen Dinges anhängt, das unter Zeitbedingungen steht, folglich nur denen des handelnden Subjects als Erscheinung“ (<code>de-kpv-1788-aa05-pg49543.txt</code>, AA V 97, L4147–4150). Ob die Zeitbedingung newtonisch oder relativistisch gefaßt wird, sie bleibt Zeitbedingung. Das Subject betrachtet sein Dasein „so fern es nicht unter Zeitbedingungen steht“ (AA V 97, L4156–4157), und dort ist die Frage der Freiheit eine Frage der Gesetzgebung, die es sich selbst giebt. Die Blockvorstellung ändert also die Physik der Erscheinungen; die kritische Unterscheidung ändert sie nicht. Sie macht sie auch nicht zum Wissen: die Freiheit bleibt, wie die Vorrede sagt, die <em>ratio essendi</em> des moralischen Gesetzes, und dieses der Erkenntnißgrund der Freiheit (AA V 4, L257–258).</p>
+<p><strong>Der Zufall der Quanten.</strong> Man versucht zuweilen, die Freiheit durch die Unbestimmtheit zu retten, welche die Quantenphysik in ihren Vorhersagen läßt. Dieser Versuch ist verfehlt. Ein Vorgang, der ohne Ursache eintritt, ist darum nicht durch ein Gesetz bestimmt, das der Handelnde sich selbst giebt. Die erste <em>Kritik</em> nennt die unbedingte Causalität der Freiheit eine solche, „die von selbst zu handeln anhebt, die aber, da sie selbst blind ist, den Leitfaden der Regeln abreißt“ (<code>de-krv-1787-B-aa03.txt</code>, AA III 311:06–07, L10245–10246), sofern sie bloß der Naturforschung entgegengesetzt wird. Ein blinder Zufall ist ebenso blind, ob er in der Natur oder im Willen angenommen wird. Autonomie ist Selbstgesetzgebung unter dem Gesetz, nicht Ursachlosigkeit; ein Würfel, und wäre er ein Quantenwürfel, giebt sich kein Gesetz.</p>
+<p><strong>Die Zeit der Schlüsse in Maschinen.</strong> Ein künstliches System rechnet in einzelnen Schritten; sein Zusammenhang hängt von der Ordnung dessen ab, was in seinem Zusammenhangsfenster steht, und nach dem Schluß bleibt, wenn nichts gespeichert wird, kein Zustand zurück. Diese Ordnung ist eine Ordnung der Rechnung, nicht eine Zeit, in der ein Handelnder sich seine That zurechnet. Die Zurechnung verlangt, daß das vernünftige Wesen von einer gesetzwidrigen Handlung, die es verübt, mit Recht sagen könne, daß es sie hätte unterlassen können, ob sie gleich als Erscheinung im Vergangenen bestimmt ist (AA V 98, L4166–4168). Ob ein System, dessen Zustand nach jedem Schluß verschwindet, in diesem Sinne zurechnungsfähig sein kann, ist nicht entschieden; gewiß ist nur, daß die Zahl seiner Schritte keine Zurechnung ist.</p>
 <hr>
 <h1 id="analytic">Analytic<a class="anchor" href="#analytic" aria-hidden="true">¶</a></h1>
 <h2 id="p1-2">§ 1. The three chapters and the question put to machines<a class="anchor" href="#p1-2" aria-hidden="true">¶</a></h2>
@@ -108,6 +184,82 @@
 <li><strong>Condition of failure:</strong> This thesis fails if a system shaped solely by reward optimization demonstrably possesses a ground of determination that goes back neither directly nor indirectly to the reward signal or the rated preference; and if it maintains its rule-conforming behaviour even when the reward, the rating, or the expected utility favours the contrary and no other external supervision exists. It fails further if it is shown that the difference between acting <em>in conformity with</em> the law and acting <em>for the sake of</em> the law is without object for every possible behaviour.</li>
 </ul>
 <p>Until then, the examination remains open.</p>
+<h2 id="p10-2">§ 10. The arguments of the Analytic in Lean<a class="anchor" href="#p10-2" aria-hidden="true">¶</a></h2>
+<p>Following the instruction to formulate and explain the arguments in Lean, here is the account of the file <a href="https://github.com/drewarrowood/kant-critique-of-practical-reason-ai/blob/main/lean/Analytik.lean"><code>lean/Analytik.lean</code></a>. Let me first state what such a formulation can do and what it cannot. Lean checks whether a proposition follows from the stated premises according to the rules of inference. It does not check whether the premises are true. The gain of the formalization is therefore not a new proof of the moral law, but the visibility of the transitions: every premise that carries the argument stands as a field of a <code>structure</code> or as a parameter of a theorem, and whoever disputes it sees exactly which theorem falls with it (R5).</p>
+<pre><code class="language-lean">inductive Ground where
+  | lawGivingForm
+  | matter (object : Content)
+deriving DecidableEq, Repr
+
+structure Maxim where
+  agent   : Agent
+  content : Content
+  ground  : Ground
+deriving DecidableEq, Repr
+
+def MaterialPrinciple (m : Maxim) : Prop := ∃ o, m.ground = Ground.matter o
+def FormalPrinciple (m : Maxim) : Prop := m.ground = Ground.lawGivingForm
+</code></pre>
+<p><strong>Determining ground and maxim.</strong> The determining ground of a maxim is either the merely law-giving form or the matter, that is, an object of the faculty of desire. A material principle is a maxim adopted for the sake of such an object. The theorem <code>material_not_formal</code> shows that the two grounds exclude each other in one and the same maxim. This is a consequence of the definition according to which the ground is one or the other, and nothing more; it represents the distinction of the critique, it does not establish it.</p>
+<pre><code class="language-lean">theorem material_rule_not_universal_where_desires_differ
+    (prof : InclinationProfile) (a b : Agent) (hd : prof a ≠ prof b) :
+    ¬ UniversalLegislation (followsInclination prof) := by
+  intro hu
+  exact hd (hu a b)
+
+theorem material_rule_universal_only_if_all_desires_agree
+    (prof : InclinationProfile) (hu : UniversalLegislation (followsInclination prof)) :
+    ∀ a b : Agent, prof a = prof b := hu
+</code></pre>
+<p><strong>Matter and universal legislation.</strong> The rule of following one's own inclination (<code>followsInclination</code>) prescribes to each agent what that agent desires. Where two agents desire different things, it does not prescribe the same thing to them and is therefore unfit for universal legislation, which is here defined as a prescription of the same content for all agents. Conversely, this rule is universal only where all inclinations happen to agree. This is the precise sense of the claim that a principle grounded solely in empirical inclination depends on the desire of the agent. One restriction must be stated openly: the definition of <code>UniversalLegislation</code> requires the same content for all; the critique requires the fitness of the maxim to be the form of a universal law, which is more than the same content. The model is therefore a narrowing.</p>
+<pre><code class="language-lean">structure ReciprocityPremises (WillAutonomous UnderMoralLaw : Maxim → Prop) where
+  autonomy_is_form : ∀ m, WillAutonomous m → FormalPrinciple m
+  form_gives_moral_law : ∀ m, FormalPrinciple m → UnderMoralLaw m
+  moral_law_is_form : ∀ m, UnderMoralLaw m → FormalPrinciple m
+  form_is_autonomy : ∀ m, FormalPrinciple m → WillAutonomous m
+
+theorem reciprocity (WillAutonomous UnderMoralLaw : Maxim → Prop)
+    (P : ReciprocityPremises WillAutonomous UnderMoralLaw) :
+    ∀ m, WillAutonomous m ↔ UnderMoralLaw m := by
+  intro m
+  constructor
+  · intro ha; exact P.form_gives_moral_law m (P.autonomy_is_form m ha)
+  · intro hl; exact P.form_is_autonomy m (P.moral_law_is_form m hl)
+</code></pre>
+<p><strong>The reciprocity thesis.</strong> That autonomy and standing under the moral law reciprocally condition each other is not derived from logic. The four transitions are named as premises: autonomy means determination by the law-giving form; this form gives the moral law; the moral law is determination by the form; and determination by the form is autonomy. Lean shows only that the reciprocal conditioning follows from these four items. Whoever disputes one of them has disputed the thesis.</p>
+<pre><code class="language-lean">structure FactumDerVernunft where
+  datum : PracticalDatum
+
+theorem factum_not_speculative (f : FactumDerVernunft) (s : SpeculativeCognition) :
+    f.datum.kind ≠ s.kind :=
+  practical_datum_not_speculative f.datum s
+</code></pre>
+<p><strong>The <em>fact of reason</em>.</strong> It is introduced only as a parameter: a datum of a practical kind, which the formalization is <em>given</em> and nowhere derives. No line of the file produces a <code>FactumDerVernunft</code> from speculative grounds. What is proved is only that a practical datum, by its kind of warrant, is not a speculative cognition. This keeps the boundary open (N1/Hu2): the fact is not turned into knowledge, nor is it derived from knowledge.</p>
+<pre><code class="language-lean">theorem respect_not_inclination (i : Incentive) (h : IsRespect i) : ¬ IsInclination i := by
+  unfold IsRespect at h; subst h; intro hi; exact hi
+
+theorem legality_does_not_imply_morality :
+    ∃ d : Deed, Legality d ∧ ¬ Morality d := by
+  refine ⟨⟨Incentive.rewardSignal 0, true⟩, rfl, ?_⟩
+  intro hm
+  exact respect_not_reward _ hm.2 trivial
+</code></pre>
+<p><strong>Respect and inclination.</strong> The incentives are defined as distinct cases: respect for the law, inclination toward an object, reward signal. That respect is neither inclination nor reward signal follows from this distinctness. Again the formalization represents the distinction (Hu4); that respect is produced by an intellectual ground stands as a definition and is not proved. The second theorem exhibits an example: a deed done from a reward signal can conform to the law without being done from respect.</p>
+<pre><code class="language-lean">def FitsUniversalLaw (r : TruthRule) : Prop := r.exception = Exception.none
+
+structure AusterityPremise where
+  exception_unfits : ∀ r : TruthRule, AdmitsException r → ¬ FitsUniversalLaw r
+
+theorem sympathy_exception_fails (P : AusterityPremise) :
+    ¬ FitsUniversalLaw ⟨Exception.forSympathy⟩ :=
+  P.exception_unfits _ (by intro h; cases h)
+</code></pre>
+<p><strong>The austerity of duty.</strong> The rule of truthfulness is defined together with the exception it allows: none, one for the sake of utility, one for the sake of sympathy. That a rule which grants even the slightest exception becomes unfit for universal legislation is set down as the premise <code>AusterityPremise</code>, not hidden in the definition. Under this premise the exception for sympathy, as in the case of the murderer at the door, fails just as the exception for utility does. The formalization does not make the rule of 1797 more comfortable; it records that the exception is refused, and does not say that this refusal is easy (N2). Likewise the measure of punishment according to the right of retribution is distinguished from the measure according to the doctrine of happiness (<code>retribution_not_happiness</code>).</p>
+<p><strong>Where Lean differs from my apparatus of 1788 (R1).</strong> Lean rests on a dependent type theory developed after Frege and through the logic of the twentieth century. It knows quantifiers over arbitrary domains, inductive types, and proofs as objects. My table of judgments of 1781 did not know quantifiers in this form, and I did not treat existence as a real predicate. The formalization therefore translates my propositions into a later language; it shows what follows in that language from the named premises, and it is no proof that my logic was already the later one.</p>
+<h2 id="p11-2">§ 11. Remark on Modern Notions of Space, Time, and Freedom<a class="anchor" href="#p11-2" aria-hidden="true">¶</a></h2>
+<p><strong>Relativistic spacetime.</strong> Modern physics replaces a time common to all by the proper time along the world-line of a body and by an order of causes and effects determined by the light-cones. In the picture of a four-dimensional block, the whole series of events lies, as it were, present all at once. One might think that this sharpens the third antinomy, since now not only the past but the whole series is fixed. But my resolution never depended on a particular form of measuring time; it depended on this, that the necessity of nature "appertains only to the attributes of the thing that is subject to time-conditions, consequently only to those of the acting subject as a phenomenon" (Abbott, <code>en-kpv-abbott-pg5683.txt</code>, L3883–3885). Whether the time-condition is conceived in Newtonian or in relativistic terms, it remains a time-condition. The subject considers his existence "also in so far as it is not subject to time-conditions" (Abbott, L3891), and there the question of freedom is a question of the legislation which he gives himself. The block picture therefore changes the physics of appearances; it does not change the critical distinction. Nor does it turn that distinction into knowledge: freedom remains, as the Preface says, the <em>ratio essendi</em> of the moral law, and the moral law the ground by which freedom is known (AA V 4, L257–258).</p>
+<p><strong>Quantum chance.</strong> It is sometimes attempted to rescue freedom by the indeterminacy which quantum physics leaves in its predictions. This attempt fails. An occurrence that happens without a cause is not thereby determined by a law which the agent gives himself. The first <em>Critique</em> calls the unconditioned causality of freedom one that begins to act of itself but, being itself blind, tears off the guiding thread of rules (AA III 311:06–07, L10245–10246; own translation), insofar as it is merely opposed to the investigation of nature. A blind chance is equally blind whether it is assumed in nature or in the will. Autonomy is self-legislation under the law, not the absence of causes; a die, even a quantum die, gives itself no law.</p>
+<p><strong>The time of inference in machines.</strong> An artificial system computes in discrete steps; its coherence depends on the order of what stands in its context window, and after the inference, if nothing is stored, no state remains. This order is an order of computation, not a time in which an agent imputes his deed to himself. Imputation requires that the rational being can justly say of every unlawful action that he performs that he could very well have left it undone, although as appearance it is determined in the past (Abbott, L3900–3903). Whether a system whose state vanishes after every inference can be imputable in this sense is not decided; it is certain only that the number of its steps is not an imputation.</p>
 <hr>
 <h2 id="hinweis-zu-den-anfuehrungen-note-on-citations">Hinweis zu den Anführungen / Note on citations<a class="anchor" href="#hinweis-zu-den-anfuehrungen-note-on-citations" aria-hidden="true">¶</a></h2>
 <p>Alle deutschen Anführungen dieses Hauptstücks wurden am 20. December 2026 maschinell wortgetreu gegen <code>/workspace/kant-seed/sources/</code> geprüft und mit Dateizeilen (L) belegt. Keine A/B-Randpaginierung wird als geprüft ausgegeben (Hg2). Englische Wiedergaben stammen aus Abbott (<code>en-kpv-abbott-pg5683.txt</code>) oder sind als eigene Übersetzung gekennzeichnet; für AA VI und den Lügenaufsatz liegt keine saubere gemeinfreie englische Übersetzung auf der Arbeitsplatte.</p>

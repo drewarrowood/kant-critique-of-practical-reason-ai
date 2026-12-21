@@ -79,6 +79,67 @@ Für Maschinen selbst gilt überdies: die Postulate betreffen vernünftige Wesen
 
 Bis dahin bleibt die Prüfung offen.
 
+## § 10. Die Argumente der Dialektik in Lean
+
+Die Datei [`lean/Dialektik.lean`](../lean/Dialektik.lean) faßt drei Stücke der Dialektik: das höchste Gut, die Antinomie und die Postulate. Auch hier gilt, was in der Analytik gesagt wurde: Lean prüft Folgerungen aus genannten Voraussetzungen, nicht die Voraussetzungen selbst.
+
+```lean
+def Proportionate (s : State) : Prop := s.happiness = s.virtue
+
+def SummumBonum (s : State) : Prop := s.virtue > 0 ∧ Proportionate s
+
+def Supremum (s : State) : Prop := s.virtue > 0
+
+theorem supremum_not_yet_summum : ∃ s : State, Supremum s ∧ ¬ SummumBonum s := by
+  refine ⟨⟨1, 0⟩, Nat.succ_pos 0, ?_⟩
+  intro h
+  have : (0 : Nat) = 1 := h.2
+  cases this
+```
+
+**Das höchste Gut.** Tugend und Glückseligkeit werden als Grade dargestellt, und die Proportion, in der die Glückseligkeit nach der Sittlichkeit ausgetheilt ist, wird durch die einfachste Proportion, die Gleichheit der Grade, abgebildet. Das ist eine Vereinfachung: jede feste Proportion hätte denselben Dienst gethan. Der Satz zeigt, daß die Tugend als oberstes Gut noch nicht das vollendete Gut ist, weil ein tugendhafter Zustand ohne verhältnißmäßige Glückseligkeit angegeben werden kann.
+
+```lean
+structure AntinomyPremises (A : AntinomySides) where
+  first_absolutely_impossible : ¬ A.desireProducesVirtue
+  second_conditionally_false :
+    A.sensibleExistenceIsOnlyExistence → ¬ A.virtueProducesHappinessInNature
+
+theorem antinomy (A : AntinomySides) (P : AntinomyPremises A)
+    (hs : A.sensibleExistenceIsOnlyExistence) :
+    ¬ A.desireProducesVirtue ∧ ¬ A.virtueProducesHappinessInNature :=
+  ⟨P.first_absolutely_impossible, P.second_conditionally_false hs⟩
+```
+
+**Die Antinomie.** Die beiden Seiten stehen als ungedeutete Sätze da. Daß die Begierde nach Glückseligkeit nicht die Bewegursache zur Tugend sein kann, ist als Voraussetzung aufgenommen, und zwar als schlechterdings geltend. Daß die Tugendgesinnung nicht nothwendig Glückseligkeit in der Natur hervorbringe, ist nur unter der Bedingung aufgenommen, daß das Dasein in der Sinnenwelt für die einzige Art der Existenz gehalten wird. Der Satz `antinomy` braucht darum diese Bedingung als eigenen Parameter. So bleibt die Ungleichheit beider Seiten erhalten, auf welcher die kritische Auflösung beruht; die Formalisirung verwandelt die bedingte Falschheit der zweiten Seite nicht in eine unbedingte.
+
+```lean
+structure SpeculativeKnowledge (theoretical : Idea → Prop) (i : Idea) : Type where
+  warrant : theoretical i
+
+structure PracticalPostulate (practicalWarrant : Idea → Prop) (i : Idea) : Type where
+  assumption : practicalWarrant i
+
+theorem postulate_does_not_yield_knowledge
+    (theoretical practicalWarrant : Idea → Prop) (i : Idea)
+    (boundary : ¬ theoretical i)
+    (_postulate : PracticalPostulate practicalWarrant i) :
+    SpeculativeKnowledge theoretical i → False :=
+  no_knowledge_without_theoretical_warrant theoretical i boundary
+
+theorem bridge_contradicts_boundary
+    (theoretical practicalWarrant : Idea → Prop) (i : Idea)
+    (boundary : ¬ theoretical i)
+    (bridge : practicalWarrant i → theoretical i)
+    (hp : practicalWarrant i) : False :=
+  boundary (bridge hp)
+```
+
+**Postulate und Wissen.** Speculatives Wissen und praktisches Postulat sind verschiedene Typen. Ein Wissen von einer Idee verlangt eine theoretische Bewährung; ein Postulat verlangt nur eine Bewährung in praktischer Rücksicht. Unter der Voraussetzung, welche die Grenze der ersten *Kritik* ausspricht, daß Freiheit, Unsterblichkeit und Gott keine theoretische Bewährung haben, folgt, daß ein Postulat kein Wissen liefert. Wer vom Postulat zum Wissen übergehen will, muß eine Brücke als Voraussetzung hinzufügen; und eine solche Brücke widerspricht der Grenze. Damit ist die Hinterthür, durch welche man die Postulate als speculative Beweise verkaufen könnte, nicht vermauert, aber sichtbar gemacht (N1/Hu2). Ebenso wird gezeigt, daß das Fürwahrhalten in praktischer Absicht, welches der Primat der praktischen Vernunft erlaubt, kein Wissen erzeugt.
+
+Eine Grenze der Formalisirung selbst ist zu nennen: daß die Ideen keine theoretische Bewährung haben, ist hier eine Voraussetzung, die eingesetzt wird, kein Ergebniß. Lean beweist nicht die Grenze der speculativen Vernunft; es hält fest, was aus ihr folgt.
+
+
 ---
 
 # Dialectic
@@ -152,6 +213,67 @@ For machines themselves it holds, moreover, that the postulates concern rational
 - **Condition of failure:** This thesis fails if such a discourse presents a theoretical proof demonstrating as necessary the future connection between the rule-conforming behaviour of the systems and the welfare of humanity, without relying on a presupposition of merely practical import; or if it is shown that the expectation described asserts no final state in the sense of the highest good at all, but only a limited technical prediction that can be tested by experience.
 
 Until then, the examination remains open.
+
+## § 10. The arguments of the Dialectic in Lean
+
+The file [`lean/Dialektik.lean`](../lean/Dialektik.lean) formulates three parts of the Dialectic: the highest good, the antinomy, and the postulates. Here too what was said in the Analytic holds: Lean checks inferences from named premises, not the premises themselves.
+
+```lean
+def Proportionate (s : State) : Prop := s.happiness = s.virtue
+
+def SummumBonum (s : State) : Prop := s.virtue > 0 ∧ Proportionate s
+
+def Supremum (s : State) : Prop := s.virtue > 0
+
+theorem supremum_not_yet_summum : ∃ s : State, Supremum s ∧ ¬ SummumBonum s := by
+  refine ⟨⟨1, 0⟩, Nat.succ_pos 0, ?_⟩
+  intro h
+  have : (0 : Nat) = 1 := h.2
+  cases this
+```
+
+**The highest good.** Virtue and happiness are represented as degrees, and the proportion in which happiness is distributed according to morality is represented by the simplest proportion, equality of degrees. This is a simplification: any fixed proportion would have served the same purpose. The theorem shows that virtue as the supreme good is not yet the completed good, since a virtuous state without proportionate happiness can be exhibited.
+
+```lean
+structure AntinomyPremises (A : AntinomySides) where
+  first_absolutely_impossible : ¬ A.desireProducesVirtue
+  second_conditionally_false :
+    A.sensibleExistenceIsOnlyExistence → ¬ A.virtueProducesHappinessInNature
+
+theorem antinomy (A : AntinomySides) (P : AntinomyPremises A)
+    (hs : A.sensibleExistenceIsOnlyExistence) :
+    ¬ A.desireProducesVirtue ∧ ¬ A.virtueProducesHappinessInNature :=
+  ⟨P.first_absolutely_impossible, P.second_conditionally_false hs⟩
+```
+
+**The antinomy.** The two sides stand as uninterpreted propositions. That the desire for happiness cannot be the motive to virtue is taken up as a premise, and indeed as holding absolutely. That the virtuous disposition does not necessarily produce happiness in nature is taken up only under the condition that existence in the sensible world is regarded as the only kind of existence. The theorem `antinomy` therefore needs this condition as a parameter of its own. Thus the inequality of the two sides, on which the critical resolution rests, is preserved; the formalization does not turn the conditional falsity of the second side into an unconditional one.
+
+```lean
+structure SpeculativeKnowledge (theoretical : Idea → Prop) (i : Idea) : Type where
+  warrant : theoretical i
+
+structure PracticalPostulate (practicalWarrant : Idea → Prop) (i : Idea) : Type where
+  assumption : practicalWarrant i
+
+theorem postulate_does_not_yield_knowledge
+    (theoretical practicalWarrant : Idea → Prop) (i : Idea)
+    (boundary : ¬ theoretical i)
+    (_postulate : PracticalPostulate practicalWarrant i) :
+    SpeculativeKnowledge theoretical i → False :=
+  no_knowledge_without_theoretical_warrant theoretical i boundary
+
+theorem bridge_contradicts_boundary
+    (theoretical practicalWarrant : Idea → Prop) (i : Idea)
+    (boundary : ¬ theoretical i)
+    (bridge : practicalWarrant i → theoretical i)
+    (hp : practicalWarrant i) : False :=
+  boundary (bridge hp)
+```
+
+**Postulates and knowledge.** Speculative knowledge and practical postulate are distinct types. Knowledge of an idea requires a theoretical warrant; a postulate requires only a warrant in a practical respect. Under the premise which the boundary of the first *Critique* pronounces, that freedom, immortality, and God have no theoretical warrant, it follows that a postulate yields no knowledge. Whoever wishes to pass from the postulate to knowledge must add a bridge as a premise; and such a bridge contradicts the boundary. Thus the back door through which the postulates might be sold as speculative proofs is not walled up, but made visible (N1/Hu2). It is likewise shown that the holding-to-be-true in a practical respect, which the primacy of practical reason permits, produces no knowledge.
+
+One limit of the formalization itself must be named: that the ideas have no theoretical warrant is here a premise that is supplied, not a result. Lean does not prove the boundary of speculative reason; it records what follows from it.
+
 
 ---
 

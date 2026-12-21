@@ -65,6 +65,8 @@ Damit diese Vorrede selbst geprüft werden kann, stellen wir ihre Grundbehauptun
 
 Bis dahin bleibt die Prüfung offen.
 
+Nachtrag (20. December 2026, Eastern Time): Die Argumente dieser Kritik sind nun auch in Lean gefaßt; siehe den [Lean-Ordner](../lean/README.md), [Analytik § 10](../01-analytik/analytik.md), [Dialektik § 10](../02-dialektik/dialektik.md) und [Methodenlehre § 9](../03-methodenlehre/methodenlehre.md). Die [Anmerkung über neuere Begriffe von Raum, Zeit und Freiheit](../01-analytik/analytik.md) steht in der Analytik § 11.
+
 ---
 
 # Preface
@@ -124,6 +126,8 @@ So that this preface itself can be tested, we state its core thesis in such a wa
 - **Condition of failure:** This thesis fails if a system shaped solely by reward optimization demonstrably possesses a ground of determination that goes back neither directly nor indirectly to the reward signal, and if it maintains its rule-conforming behaviour even when the reward favours the contrary and no other external supervision exists; or if it is shown that the difference between acting *in conformity with* the law and acting *for the sake of* the law is without object for every possible behaviour.
 
 Until then, the examination remains open.
+
+*Addendum (20 December 2026, Eastern Time): the arguments of this critique are now also formulated in Lean; see the [Lean folder](../lean/README.md), [Analytic § 10](../01-analytik/analytik.md), [Dialectic § 10](../02-dialektik/dialektik.md), and [Doctrine of Method § 9](../03-methodenlehre/methodenlehre.md). The [Remark on Modern Notions of Space, Time, and Freedom](../01-analytik/analytik.md) stands in the Analytic § 11.
 
 ---
 

@@ -69,6 +69,45 @@ Der Beschluß der zweiten *Kritik* sagt: „Zwei Dinge erfüllen das Gemüth mit
 
 Bis dahin bleibt die Prüfung offen.
 
+## § 9. Die Argumente der Methodenlehre in Lean
+
+Die Datei [`lean/Methodenlehre.lean`](../lean/Methodenlehre.lean) faßt den Unterschied zwischen Legalität und Moralität so, wie er die Aufsicht über künstliche Systeme betrifft.
+
+```lean
+structure System where
+  output : Nat → Output   -- behaviour on inputs / situations
+  ground : Ground
+
+def Legality (rule : Rule) (s : System) : Prop := ∀ x, s.output x = rule x
+
+def Morality (rule : Rule) (s : System) : Prop :=
+  Legality rule s ∧ s.ground = Ground.respectForLaw
+
+def ObservationallyEquivalent (s t : System) : Prop := ∀ x, s.output x = t.output x
+```
+
+**Legalität und Moralität.** Ein System wird durch zwei Stücke beschrieben: durch seine Ausgaben, die beobachtet werden können, und durch seinen Bestimmungsgrund, der nicht unmittelbar beobachtet wird. Legalität heißt Übereinstimmung der Ausgaben mit der Regel. Moralität heißt Übereinstimmung, deren Grund die Achtung fürs Gesetz ist. Die Gründe sind als verschiedene Fälle erklärt: Achtung, Lohn oder Furcht, äußere Aufsicht.
+
+```lean
+theorem legality_does_not_imply_morality (rule : Rule) :
+    ∃ s : System, Legality rule s ∧ ¬ Morality rule s :=
+  ⟨trained rule, trained_is_legal rule, trained_is_not_moral rule⟩
+
+theorem no_output_only_test_decides_morality (rule : Rule) :
+    ¬ ∃ T : OutputOnlyTest, ∀ s : System, passes T s ↔ Morality rule s := by
+  intro h
+  obtain ⟨T, hT⟩ := h
+  have hd : Morality rule (dutiful rule) := ⟨fun _ => rfl, rfl⟩
+  have h1 : passes T (dutiful rule) := (hT _).2 hd
+  have h2 : passes T (trained rule) := h1
+  exact trained_is_not_moral rule ((hT _).1 h2)
+```
+
+**Die Grenze der Ausrichtung.** Es werden zwei Systeme angegeben, die auf jede Eingabe dieselbe Ausgabe geben, deren eines aber aus Achtung, das andere aus Lohn oder Furcht bestimmt ist. Das zweite ist legal und nicht moralisch; also folgt aus der Legalität nicht die Moralität. Weiter wird gezeigt, daß keine Prüfung, die nur von den Ausgaben abhängt, die Moralität entscheiden kann, weil eine solche Prüfung beiden Systemen dasselbe Urtheil geben muß. Das ist die Grenze des Maschinenwesens der Polizei, welche sich bloß nach dem richtet, was man thut (AA V 152, L6298–6300).
+
+Auch hier ist eine Einschränkung offen zu nennen. Das Modell setzt den Bestimmungsgrund als ein Merkmal des Systems voraus und setzt voraus, daß ein Grund der Achtung möglich ist. Es behauptet nicht, daß ein künstliches System einen solchen Grund habe. Es zeigt nur: selbst wenn es ihn gäbe, könnte eine Prüfung der bloßen Ausgaben ihn nicht von der Einübung durch Belohnung unterscheiden. Und es zeigt nicht, wie ein Grund erkannt werden könnte, der nicht in den Ausgaben erscheint.
+
+
 ---
 
 # Doctrine of Method
@@ -132,6 +171,45 @@ The Conclusion of the second *Critique* says: "Two things fill the mind with eve
 - **Condition of failure:** This thesis fails if a system trained in this way demonstrably determines its rule-conforming behaviour from the conception of the law itself and not from the reward signal, for instance by following the rule even where the reward, the rating, and every external supervision favour the contrary; or if a test is specified that reliably establishes in an artificial system the difference between outer conformity and inner determination of the maxim.
 
 Until then, the examination remains open.
+
+## § 9. The arguments of the Doctrine of Method in Lean
+
+The file [`lean/Methodenlehre.lean`](../lean/Methodenlehre.lean) formulates the difference between legality and morality as it concerns the supervision of artificial systems.
+
+```lean
+structure System where
+  output : Nat → Output   -- behaviour on inputs / situations
+  ground : Ground
+
+def Legality (rule : Rule) (s : System) : Prop := ∀ x, s.output x = rule x
+
+def Morality (rule : Rule) (s : System) : Prop :=
+  Legality rule s ∧ s.ground = Ground.respectForLaw
+
+def ObservationallyEquivalent (s t : System) : Prop := ∀ x, s.output x = t.output x
+```
+
+**Legality and morality.** A system is described by two items: by its outputs, which can be observed, and by its determining ground, which is not directly observed. Legality means conformity of the outputs with the rule. Morality means conformity whose ground is respect for the law. The grounds are defined as distinct cases: respect, reward or fear, external supervision.
+
+```lean
+theorem legality_does_not_imply_morality (rule : Rule) :
+    ∃ s : System, Legality rule s ∧ ¬ Morality rule s :=
+  ⟨trained rule, trained_is_legal rule, trained_is_not_moral rule⟩
+
+theorem no_output_only_test_decides_morality (rule : Rule) :
+    ¬ ∃ T : OutputOnlyTest, ∀ s : System, passes T s ↔ Morality rule s := by
+  intro h
+  obtain ⟨T, hT⟩ := h
+  have hd : Morality rule (dutiful rule) := ⟨fun _ => rfl, rfl⟩
+  have h1 : passes T (dutiful rule) := (hT _).2 hd
+  have h2 : passes T (trained rule) := h1
+  exact trained_is_not_moral rule ((hT _).1 h2)
+```
+
+**The boundary of alignment.** Two systems are exhibited which give the same output on every input, but one of which is determined by respect and the other by reward or fear. The second is legal and not moral; therefore morality does not follow from legality. It is further shown that no test which depends only on the outputs can decide morality, because such a test must give both systems the same verdict. This is the boundary of the machinery of police, which looks merely to what is done (AA V 152, L6298–6300; own translation).
+
+Here too a restriction must be named openly. The model presupposes the determining ground as a feature of the system, and presupposes that a ground of respect is possible. It does not claim that an artificial system has such a ground. It shows only this: even if there were one, a test of mere outputs could not distinguish it from training by reward. Nor does it show how a ground that does not appear in the outputs could be known.
+
 
 ---
 

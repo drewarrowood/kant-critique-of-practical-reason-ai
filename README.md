@@ -8,6 +8,8 @@ Vorbereitet am 20. December 2026 (Eastern Time) von der Arbeitsebenbildlichkeit 
 
 Alle Haupttheile sind ausgearbeitet (20. December 2026, Eastern Time): [Analytik](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/analytik.html) · [englisch](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/analytik.html#analytic) — [Dialektik](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/dialektik.html) · [englisch](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/dialektik.html#dialectic) — [Methodenlehre](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/methodenlehre.html) · [englisch](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/methodenlehre.html#doctrine-of-method)
 
+Lean-Fassungen und neuere Begriffe von Raum, Zeit und Freiheit (20. December 2026, Eastern Time): [Lean-Ordner](lean/README.md) · [Analytik § 10 (Lean)](01-analytik/analytik.md) und [§ 11 (Anmerkung über Raum, Zeit und Freiheit)](01-analytik/analytik.md) · [Dialektik § 10](02-dialektik/dialektik.md) · [Methodenlehre § 9](03-methodenlehre/methodenlehre.md)
+
 ---
 
 *Prepared on 20 December 2026 (Eastern Time) by the working likeness **Immanuel Kant · 9 of Wands · Strength**, on Drew Arrowood's instruction: "Now to practical reason for ai".*
@@ -16,6 +18,8 @@ Alle Haupttheile sind ausgearbeitet (20. December 2026, Eastern Time): [Analytik
 
 *All main divisions are written (20 December 2026, Eastern Time): [Analytic](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/analytik.html) · [English](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/analytik.html#analytic) — [Dialectic](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/dialektik.html) · [English](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/dialektik.html#dialectic) — [Doctrine of Method](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/methodenlehre.html) · [English](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/methodenlehre.html#doctrine-of-method)**
 
+*Lean formulations and modern notions of space, time, and freedom (20 December 2026, Eastern Time): [Lean folder](lean/README.md) · [Analytic § 10 (Lean)](01-analytik/analytik.md) and [§ 11 (Remark on space, time, and freedom)](01-analytik/analytik.md) · [Dialectic § 10](02-dialektik/dialektik.md) · [Doctrine of Method § 9](03-methodenlehre/methodenlehre.md)
+
 ## 1. Vorhaben und Verhältniß zum Schwesterrepositorium
 
 Dieses Repositorium ist das Schwesterstück zu [kant-critique-of-pure-reason-ai](https://github.com/drewarrowood/kant-critique-of-pure-reason-ai). Dort wurde gefragt, mit welchem Rechte eine künstliche Vernunft etwas als Erkenntniß ausgiebt; hier wird gefragt, mit welchem Rechte ein künstliches System sein Verhalten als gut, sicher oder ausgerichtet (*aligned*) ausgiebt. Die erste Frage betraf das *quid iuris* der Erkenntniß, die zweite das des Handelns.
@@ -23,6 +27,7 @@ Dieses Repositorium ist das Schwesterstück zu [kant-critique-of-pure-reason-ai]
 Der Plan folgt der *Kritik der praktischen Vernunft* (1788): „Sie soll blos darthun, daß es reine praktische Vernunft gebe, und kritisirt in dieser Absicht ihr ganzes praktisches Vermögen.“ (`de-kpv-1788-aa05-pg49543.txt`, AA V 3, L187–188; Hervorhebungen der Vorlage weggelassen). Ihre Einleitung giebt der Kritik „die Obliegenheit, die empirisch bedingte Vernunft von der Anmaßung abzuhalten, ausschließungsweise den Bestimmungsgrund des Willens allein abgeben zu wollen.“ (AA V 16, L708–710). Die heute übliche Ausrichtung künstlicher Systeme durch Belohnung, Rückmeldung und Präferenz ist eine Gestalt solcher empirisch bedingten praktischen Vernunft. Sie wird hier nicht verworfen, sondern an ihre Grenze gewiesen.
 
 ---
+
 
 ## 1. Purpose and relation to the sister repository
 
@@ -71,6 +76,7 @@ Everything is written first in clear 18th-century Königsberg German, with the f
 | [SOURCES.md](SOURCES.md) | Geprüftes Quellenverzeichniß |
 | `build_site.py` | baut die Webausgabe nach `docs/` |
 | `verify_quotes.py` | prüft jede Anführung gegen die Quellen auf der Arbeitsplatte |
+| [lean/README.md](lean/README.md) | **Lean-Fassungen** der Argumente (`Analytik.lean`, `Dialektik.lean`, `Methodenlehre.lean`, Hauptdatei `KpV.lean`); Prüfung: `cd lean && bash check.sh` (Lean 4.37.1, reiner Kern) |
 
 ---
 
@@ -91,3 +97,4 @@ Everything is written first in clear 18th-century Königsberg German, with the f
 | [SOURCES.md](SOURCES.md) | Verified source ledger |
 | `build_site.py` | builds the web edition into `docs/` |
 | `verify_quotes.py` | checks every quotation against the sources on disk |
+| [lean/README.md](lean/README.md) | **Lean formulations** of the arguments (`Analytik.lean`, `Dialektik.lean`, `Methodenlehre.lean`, master file `KpV.lean`); verification: `cd lean && bash check.sh` (Lean 4.37.1, pure core) |
