@@ -231,7 +231,7 @@ def cards_html():
     lis = "".join(f'<li><a href="{h}"><span class="t">{html.escape(d)} · {html.escape(e)}</span><span class="d">{html.escape(desc)}</span></a></li>' for h, d, e, desc in items)
     ch = []
     for folder, name, de, en in CHAPTERS:
-        stub_out = LINKMAP.get(folder + "/README.md")
+        stub_out = LINKMAP.get(folder + "/" + name + ".md") or LINKMAP.get(folder + "/README.md")
         if stub_out:
             ch.append(f'<li><a href="{stub_out}"><span class="t">{folder}</span><span class="d">{html.escape(de)} · {html.escape(en)}</span></a></li>')
     return f'<ul class="cards">{lis}</ul>' + ('<ul class="cards">' + "".join(ch) + "</ul>" if ch else "")

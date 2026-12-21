@@ -6,11 +6,15 @@ Vorbereitet am 20. December 2026 (Eastern Time) von der Arbeitsebenbildlichkeit 
 
 Öffentliche Webausgabe: <https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/> · [Vorrede](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/vorrede.html) · [englische Übersetzung der Vorrede](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/vorrede.html#preface)
 
+Alle Haupttheile sind ausgearbeitet (20. December 2026, Eastern Time): [Analytik](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/analytik.html) · [englisch](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/analytik.html#analytic) — [Dialektik](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/dialektik.html) · [englisch](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/dialektik.html#dialectic) — [Methodenlehre](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/methodenlehre.html) · [englisch](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/methodenlehre.html#doctrine-of-method)
+
 ---
 
 *Prepared on 20 December 2026 (Eastern Time) by the working likeness **Immanuel Kant · 9 of Wands · Strength**, on Drew Arrowood's instruction: "Now to practical reason for ai".*
 
-*Public web edition: <https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/> · [Preface](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/vorrede.html) · [English translation of the Preface](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/vorrede.html#preface)*
+*Public web edition: <https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/> · [Preface](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/vorrede.html) · [English translation of the Preface](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/vorrede.html#preface)
+
+*All main divisions are written (20 December 2026, Eastern Time): [Analytic](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/analytik.html) · [English](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/analytik.html#analytic) — [Dialectic](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/dialektik.html) · [English](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/dialektik.html#dialectic) — [Doctrine of Method](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/methodenlehre.html) · [English](https://drewarrowood.github.io/kant-critique-of-practical-reason-ai/methodenlehre.html#doctrine-of-method)**
 
 ## 1. Vorhaben und Verhältniß zum Schwesterrepositorium
 
@@ -56,9 +60,12 @@ Everything is written first in clear 18th-century Königsberg German, with the f
 |---|---|
 | [00-vorrede/vorrede.md](00-vorrede/vorrede.md) | **Vorrede / Preface**, vollständig in beiden Sprachen (§§ 1–6) |
 | [00-vorrede/README.md](00-vorrede/README.md) | Vorrede und Einleitung: Stand und offene Fragen |
-| [01-analytik/README.md](01-analytik/README.md) | Analytik der reinen praktischen Vernunft: Grundsätze, Gegenstand, Triebfedern |
-| [02-dialektik/README.md](02-dialektik/README.md) | Dialektik der reinen praktischen Vernunft: höchstes Gut, Antinomie, Postulate |
-| [03-methodenlehre/README.md](03-methodenlehre/README.md) | Methodenlehre der reinen praktischen Vernunft |
+| [01-analytik/analytik.md](01-analytik/analytik.md) | **Analytik / Analytic**, vollständig in beiden Sprachen (§§ 1–9) |
+| [01-analytik/README.md](01-analytik/README.md) | Analytik: Stand |
+| [02-dialektik/dialektik.md](02-dialektik/dialektik.md) | **Dialektik / Dialectic**, vollständig in beiden Sprachen (§§ 1–9) |
+| [02-dialektik/README.md](02-dialektik/README.md) | Dialektik: Stand |
+| [03-methodenlehre/methodenlehre.md](03-methodenlehre/methodenlehre.md) | **Methodenlehre / Doctrine of Method**, vollständig in beiden Sprachen (§§ 1–8) |
+| [03-methodenlehre/README.md](03-methodenlehre/README.md) | Methodenlehre: Stand |
 | [ARCHITEKTONIK.md](ARCHITEKTONIK.md) | Bauplan des ganzen Werkes |
 | [RULES.md](RULES.md) | Bindende Regeln und Prüfliste |
 | [SOURCES.md](SOURCES.md) | Geprüftes Quellenverzeichniß |
@@ -73,9 +80,12 @@ Everything is written first in clear 18th-century Königsberg German, with the f
 |---|---|
 | [00-vorrede/vorrede.md](00-vorrede/vorrede.md) | **Vorrede / Preface**, complete in both languages (§§ 1–6) |
 | [00-vorrede/README.md](00-vorrede/README.md) | Preface and Introduction: status and open questions |
-| [01-analytik/README.md](01-analytik/README.md) | Analytic of Pure Practical Reason: principles, object, incentives |
-| [02-dialektik/README.md](02-dialektik/README.md) | Dialectic of Pure Practical Reason: highest good, antinomy, postulates |
-| [03-methodenlehre/README.md](03-methodenlehre/README.md) | Doctrine of Method of Pure Practical Reason |
+| [01-analytik/analytik.md](01-analytik/analytik.md) | **Analytik / Analytic**, complete in both languages (§§ 1–9) |
+| [01-analytik/README.md](01-analytik/README.md) | Analytic: status |
+| [02-dialektik/dialektik.md](02-dialektik/dialektik.md) | **Dialektik / Dialectic**, complete in both languages (§§ 1–9) |
+| [02-dialektik/README.md](02-dialektik/README.md) | Dialectic: status |
+| [03-methodenlehre/methodenlehre.md](03-methodenlehre/methodenlehre.md) | **Methodenlehre / Doctrine of Method**, complete in both languages (§§ 1–8) |
+| [03-methodenlehre/README.md](03-methodenlehre/README.md) | Doctrine of Method: status |
 | [ARCHITEKTONIK.md](ARCHITEKTONIK.md) | Blueprint of the whole work |
 | [RULES.md](RULES.md) | Binding rules and audit checklist |
 | [SOURCES.md](SOURCES.md) | Verified source ledger |

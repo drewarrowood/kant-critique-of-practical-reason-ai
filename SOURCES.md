@@ -93,6 +93,53 @@ Alle Anführungen wurden am 20. December 2026 mit `verify_quotes.py` wortgetreu 
 
 All quotations were checked verbatim against the files on 20 December 2026 with `verify_quotes.py` (emphasis marks `=` and `_`, markers `|page.line|`, footnote marks `#n#` and `*)`, and OCR line breaks disregarded in comparison). The table above lists the German anchors with their locations; English renderings are from Abbott where named, otherwise own translation.
 
+### 3a. Newly verified anchor passages of the main divisions (20 December 2026)
+
+The table in § 3a above lists the German anchors newly cited in the Analytic, Dialectic, and Doctrine of Method, with their locations. All were checked verbatim with `verify_quotes.py`. English renderings are from Abbott where named, otherwise own translation.
+
+### 3a. Neu geprüfte Ankerstellen der Hauptstücke (20. December 2026)
+
+| Nr. | Datei und Anführung | AA-Stelle | L | Hauptstück |
+|---|---|---|---|---|
+| 25 | `de-kpv-1788-aa05-pg49543.txt`: „Von den Grundsätzen der reinen praktischen Vernunft“ / „Von dem Begriffe eines Gegenstandes der reinen praktischen Vernunft“ / „Von den Triebfedern der reinen praktischen Vernunft“ | Inhaltsübersicht | L105–106 / L114–115 / L120–121 | Analytik |
+| 26 | „schränkt sich also nicht blos auf Menschen ein, sondern geht auf alle endliche Wesen, die Vernunft und Willen haben“ | AA V 32 | L1430–1432 | Analytik |
+| 27 | „daß es kein empirisches, sondern das einzige Factum der reinen Vernunft sei, die sich dadurch als ursprünglich gesetzgebend (sic volo, sic jubeo) ankündigt.“ | AA V 31 | L1401–1403 | Analytik |
+| 28 | `de-grundlegung-1785-aa04.txt`: „Wenn der Wille irgend worin anders, als in der Tauglichkeit seiner Maximen zu seiner eigenen allgemeinen Gesetzgebung, mithin, wenn er, indem er über sich selbst hinausgeht, in der Beschaffenheit irgend eines seiner Objecte das Gesetz sucht, das ihn bestimmen soll, so kommt jederzeit Heteronomie heraus.“ | AA IV 441:03–06 | L1930–1933 | Analytik |
+| 29 | „Gesetzt, wir wollten nun vom Begriffe des Guten anfangen, um davon die Gesetze des Willens abzuleiten“ | AA V 63 | L2737–2740 | Analytik |
+| 30 | „so könnte der Probirstein des Guten oder Bösen in nichts anders, als in der Übereinstimmung des Gegenstandes mit unserem Gefühle der Lust oder Unlust gesetzt werden“ | AA V 63 | L2741–2744 | Analytik |
+| 31 | „daß alles Wollen auch einen Gegenstand, mithin eine Materie haben müsse; aber diese ist darum nicht eben der Bestimmungsgrund und Bedingung der Maxime“ | AA V 34 | L1518–1521 | Analytik |
+| 32 | „Wenn nun unter Triebfeder (elater animi) der subjective Bestimmungsgrund des Willens eines Wesens verstanden wird“ | AA V 72 | L3103–3105 | Analytik |
+| 33 | „Also ist Achtung fürs moralische Gesetz ein Gefühl, welches durch einen intellectuellen Grund gewirkt wird“ | AA V 73 | L3182–3186 | Analytik |
+| 34 | „Die Achtung ist so wenig ein Gefühl der Lust, daß man sich ihr in Ansehung eines Menschen nur ungern überläßt.“ | AA V 77 | L3330–3331 | Analytik |
+| 35 | „auch nur neben dem moralischen Gesetze noch einige andere Triebfedern (als die des Vortheils) mitwirken zu lassen“; „lauter Gleißnerei ohne Bestand bewirken würde“ | AA V 72 | L3125–3126; L3124 | Analytik |
+| 36 | `de-luegen-1797-aa08.txt`: „wenn man ihr auch nur die geringste Ausnahme einräumt, schwankend und unnütz gemacht“ | AA VIII 427:22–23 | L94–95 | Analytik |
+| 37 | „Das moralische Gesetz ist der alleinige Bestimmungsgrund des reinen Willens.“ | AA V 109 | L4625–4626 | Dialektik |
+| 38 | „Mithin mag das höchste Gut immer der ganze Gegenstand einer reinen praktischen Vernunft, d. i. eines reinen Willens, sein, so ist es darum doch nicht für den Bestimmungsgrund desselben zu halten“ | AA V 109 | L4629–4632 | Dialektik |
+| 39 | „wenn man vor dem moralischen Gesetze irgend ein Object unter dem Namen eines Guten als Bestimmungsgrund des Willens annimmt“ | AA V 109 | L4637–4641 | Dialektik |
+| 40 | „Das Höchste kann das Oberste (supremum) oder auch das Vollendete (consummatum) bedeuten.“ | AA V 110 | L4664–4665 | Dialektik |
+| 41 | „die oberste Bedingung alles dessen, was uns nur wünschenswerth scheinen mag“; „Darum ist sie aber noch nicht das ganze und vollendete Gut“; „wird auch Glückseligkeit dazu erfordert“ | AA V 110 | L4669–4670; L4672–4673; L4675 | Dialektik |
+| 42 | „Glückseligkeit, ganz genau in Proportion der Sittlichkeit (als Werth der Person und deren Würdigkeit glücklich zu sein) ausgetheilt“ | AA V 110 | L4685–4686 | Dialektik |
+| 43 | „Nun ist diese Verbindung (wie eine jede überhaupt) entweder analytisch, oder synthetisch.“ | AA V 113 | L4797–4801 | Dialektik |
+| 44 | „Das erste ist schlechterdings unmöglich“; „Das zweite ist aber auch unmöglich“ | AA V 113 | L4805; L4808 | Dialektik |
+| 45 | „nicht nach moralischen Gesinnungen des Willens, sondern der Kenntniß der Naturgesetze und dem physischen Vermögen, sie zu seinen Absichten zu gebrauchen, richtet“ | AA V 113 | L4811–4813 | Dialektik |
+| 46 | „so muß auch das moralische Gesetz, welches gebietet dasselbe zu befördern, phantastisch und auf leere eingebildete Zwecke gestellt, mithin an sich falsch sein.“ | AA V 114 | L4821–4823 | Dialektik |
+| 47 | „ist schlechterdings falsch; der zweite aber, daß Tugendgesinnung nothwendig Glückseligkeit hervorbringe, ist nicht schlechterdings“ | AA V 114 | L4848–4853 | Dialektik |
+| 48 | „Unter dem Primate zwischen zwei oder mehreren durch Vernunft verbundenen Dingen verstehe ich den Vorzug des einen“ | AA V 119 | L5053–5055 | Dialektik |
+| 49 | „zum Postulat der Unsterblichkeit.“; „auf die Voraussetzung des Daseins einer dieser Wirkung adäquaten Ursache“; „die Existenz Gottes“ | AA V 124 | L5240–5245; L5249–5250 | Dialektik |
+| 50 | „wir erkennen zwar dadurch weder unserer Seele Natur, noch die intelligibele Welt, noch das höchste Wesen nach dem, was sie an sich selbst sind“; „nur in praktischer Absicht“ | AA V 133 | L5643–5645; L5643 | Dialektik |
+| 51 | „Vielmehr wird unter dieser Methodenlehre die Art verstanden, wie man den Gesetzen der reinen praktischen Vernunft Eingang in das menschliche Gemüth“ | AA V 151 | L6262–6266 | Methodenlehre |
+| 52 | „Nun ist zwar klar, daß diejenigen Bestimmungsgründe des Willens, welche allein die Maximen eigentlich moralisch machen“ | AA V 151 | L6268–6274 | Methodenlehre |
+| 53 | „Zwar kann man nicht in Abrede sein, daß, um ein entweder noch ungebildetes, oder auch verwildertes Gemüth zuerst ins Gleis des moralisch Guten zu bringen“ | AA V 152 | L6302–6308 | Methodenlehre |
+| 54 | „Der Buchstabe des Gesetzes (Legalität) würde in unseren Handlungen anzutreffen sein, der Geist desselben aber in unseren Gesinnungen (Moralität) gar nicht“; „Buchstabe des Gesetzes (Legalität)“ | AA V 152 | L6289–6291; L6289 | Methodenlehre |
+| 55 | `de-aufklaerung-1784-aa08.txt`: „Zu dieser Aufklärung aber wird nichts erfordert als Freiheit“; „der öffentliche Gebrauch seiner Vernunft muß jederzeit frei sein“ | AA VIII 036:34–37; AA VIII 037:07–10 | L95–98; L106–109 | Methodenlehre |
+| 56 | `de-streit-der-fakultaeten-1798-aa07.txt`: „zu Entstellung und Herabwürdigung mancher Haupt= und Grundlehren der heiligen Schrift und des Christenthums mißbraucht“; „fortgesetzter Renitenz“; „unfehlbar unangenehmer Verfügungen“ | AA VII 006:10–12; 006:23–24 | L58–60; L71–72 | Methodenlehre |
+| 57 | „so halte ich, um auch dem mindesten Verdachte darüber vorzubeugen, für das Sicherste, hiemit, als Ew. Königl. Maj. getreuester Unterthan, feierlichst zu erklären“ | AA VII 010:06–11 | L198–203 | Methodenlehre |
+| 58 | „Auch diesen Ausdruck wählte ich vorsichtig, damit ich nicht der Freiheit meines Urtheils in diesem Religionsproceß auf immer, sondern nur so lange Se. Maj. am Leben wäre, entsagte.“ | AA VII 010 FN | L226 | Methodenlehre |
+| 59 | `de-beobachtungen-1764-aa02.txt`: „Die Negers von Afrika haben von der Natur kein Gefühl, welches über das Läppische stiege.“; „Herr Hume fordert jedermann auf, ein einziges Beispiel anzuführen, da ein Neger Talente gewiesen habe“ | AA II 253:01–02; 253:02–03 | L1599–1600; L1600–1601 | Methodenlehre |
+| 60 | `de-racen-1775-aa02.txt`: „Auf diese Weise sind Neger und Weiße zwar nicht verschiedene Arten von Menschen (denn sie gehören vermuthlich zu einem Stamme), aber doch zwei verschiedene Racen“ | AA II 430:29–31 | L66–68 | Methodenlehre |
+| 61 | `de-teleologische-principien-1788-aa08.txt`: „trägt der Herr Geheimerath Georg Forster im Teutschen Merkur October und November 1786 Einwürfe vor“ | AA VIII 160:36–37 | L114–115 | Methodenlehre |
+| 62 | „Zwei Dinge erfüllen das Gemüth mit immer neuer und zunehmender Bewunderung und Ehrfurcht, je öfter und anhaltender sich das Nachdenken damit beschäftigt: der bestirnte Himmel über mir und das moralische Gesetz in mir.“ | AA V 161–162 | L6690–6693 | Methodenlehre |
+
 ## 4. NOT YET FETCHED / MISSING (darf nicht angeführt werden)
 
 1. Eine Ausgabe der *Kritik der reinen Vernunft* mit A/B-Randpaginierung (Hg2).
@@ -100,7 +147,7 @@ All quotations were checked verbatim against the files on 20 December 2026 with 
 3. Eine saubere (nicht OCR-) Fassung von Abbotts Übersetzung des Lügenaufsatzes.
 4. Englisch für *Der Streit der Fakultäten*.
 5. Jacobis Einwand gegen die Affection durch Dinge an sich.
-6. Forsters und Herders Entgegnungen zur Rassenfrage.
+6. Forsters und Herders Entgegnungen zur Rassenfrage (Forsters Einwürfe sind nur durch Kants eigene Erwähnung AA VIII 160:36–37 belegt; Herder wird ohne Anführung genannt).
 7. Einschlägige Arbeiten zur Ausrichtung künstlicher Systeme (Rückmeldungslernen, Verfassungs-KI, Präferenzoptimierung): NOT YET FETCHED; sie werden hier nur nach ihren allgemein bekannten Verfahren benannt und nicht angeführt.
 
 ---
@@ -112,5 +159,5 @@ All quotations were checked verbatim against the files on 20 December 2026 with 
 3. A clean (non-OCR) copy of Abbott's translation of the lying essay.
 4. English for *The Conflict of the Faculties*.
 5. Jacobi's objection concerning affection by things in themselves.
-6. Forster's and Herder's replies on race.
+6. Forster's and Herder's replies on race (Forster's objections are attested only through Kant's own mention, AA VIII 160:36–37; Herder is named without quotation).
 7. Relevant papers on the alignment of artificial systems (learning from feedback, constitutional AI, preference optimization): NOT YET FETCHED; they are named here only by their generally known procedures and not quoted.
