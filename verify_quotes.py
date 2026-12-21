@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """verify_quotes.py — check every quotation in the repo's Markdown files against the sources on disk.
 German quotes use „...“; English quotes attributed to a translation on disk use "...".
-Kant sources: /workspace/kant-seed/sources/. Logic and spacetime shelf: /workspace/kant-likeness/sources/{logic,spacetime}/; physics shelf (Boltzmann, Clausius, Planck, Einstein 1905 light quanta): /workspace/kant-likeness/sources/physics/.
+Kant sources: /workspace/kant-seed/sources/. Logic and spacetime shelf: /workspace/kant-likeness/sources/{logic,spacetime}/; physics shelf (Boltzmann, Clausius, Planck, Einstein 1905 light quanta): /workspace/kant-likeness/sources/physics/;
+interlocutors shelf (Hume, Newton, Leibniz-Clarke, Hegel, Schopenhauer): /workspace/kant-likeness/sources/interlocutors/; Kant corpus (Religion, Idee, Anthropologie, Jäsche-Logik, Zum ewigen Frieden): /workspace/kant-likeness/sources/kant-corpus/.
 Normalization: whitespace collapsed; Gutenberg emphasis '=' and '_' removed; inline markers |p.l| and
 footnote markers #n# removed; AA line prefixes 'AA V 123:04 |' removed; double spaces in OCR collapsed;
 LaTeX spacing \! and \, and math $ removed (Minkowski/Einstein Wikisource).
@@ -32,18 +33,20 @@ def hits(nq, text):
 raw={}
 for f in sorted(glob.glob(SRC+'*.txt')):
     raw[os.path.basename(f)]=open(f,encoding='utf-8').read()
-for sub in ('logic','spacetime','physics','computability'):
+for sub in ('logic','spacetime','physics','computability','interlocutors','kant-corpus'):
     for f in sorted(glob.glob(SHELF+sub+'/*.txt')):
         raw[sub+'/'+os.path.basename(f)]=open(f,encoding='utf-8').read()
 corpus={k:norm(v) for k,v in raw.items()}
-SHELF_PREFIX=('logic/','spacetime/','physics/','computability/')
-SHELF_RE=r'logic/|spacetime/|physics/|computability/'
+SHELF_PREFIX=('logic/','spacetime/','physics/','computability/','interlocutors/','kant-corpus/')
+SHELF_RE=r'logic/|spacetime/|physics/|computability/|interlocutors/|kant-corpus/'
 def is_shelf(k): return k.startswith(SHELF_PREFIX)
-kant_de=' '.join(v for k,v in corpus.items() if k.startswith('de-'))
+kant_de=' '.join(v for k,v in corpus.items() if k.startswith('de-') or k.startswith('kant-corpus/de-'))
+kant_corpus_de=' '.join(v for k,v in corpus.items() if k.startswith('kant-corpus/de-'))
 kant_en=' '.join(v for k,v in corpus.items() if k.startswith('en-'))
+def is_en(k): return '-en' in k or os.path.basename(k).startswith('en-')
 shelf_de=' '.join(v for k,v in corpus.items() if is_shelf(k) and '-de-' in k)
-shelf_en_physics=' '.join(v for k,v in corpus.items() if k.startswith('physics/') and '-en' in k)
-shelf_en=' '.join(v for k,v in corpus.items() if is_shelf(k) and '-en' in k)
+shelf_en_physics=' '.join(v for k,v in corpus.items() if k.startswith('physics/') and is_en(k))
+shelf_en=' '.join(v for k,v in corpus.items() if is_shelf(k) and is_en(k))
 
 def citation_after(t, end):
     """Return the citation span after a quotation: a parenthesis right after it, else up to 260 chars."""
@@ -58,7 +61,7 @@ def citation_after(t, end):
     return t[end:end+260].split('\n\n')[0], False
 
 files=sorted(glob.glob(ROOT+'/**/*.md',recursive=True))
-res={'kant_de':[], 'shelf_de':[], 'own_de':[], 'kant_en':[], 'shelf_en':[], 'located':[], 'ab':[]}
+res={'kant_de':[], 'kant_corpus_de':[], 'shelf_de':[], 'own_de':[], 'kant_en':[], 'shelf_en':[], 'located':[], 'ab':[]}
 for f in files:
     t=open(f,encoding='utf-8').read()
     rel=os.path.relpath(f,ROOT)
@@ -67,7 +70,9 @@ for f in files:
         cite,_=citation_after(t, m.end())
         pstart=t.rfind('\n\n',0,m.start())
         before=t[max(0,pstart):m.start()]
-        if hits(nq, kant_de):
+        if hits(nq, kant_corpus_de):
+            res['kant_corpus_de'].append({'file':rel,'quote':q[:90],'ok':True})
+        elif hits(nq, kant_de):
             res['kant_de'].append({'file':rel,'quote':q[:90],'ok':True})
         elif hits(nq, shelf_de):
             res['shelf_de'].append({'file':rel,'quote':q[:90],'ok':True,'cite':cite[:120]})
@@ -98,12 +103,12 @@ for f in files:
             if not re.search(r'`(?:logic|spacetime|physics|computability)/', t[max(0,pstart0):m.start()]) or 'ebenda' not in cite: continue
         lm=re.search(r'L(\d+)(?:[–-](\d+))?', cite)
         if not lm: continue
-        fm=re.search(r'`((?:logic/|spacetime/|physics/|computability/)?[\w\-\.]+\.txt)`', cite)
+        fm=re.search(r'`((?:logic/|spacetime/|physics/|computability/|interlocutors/|kant-corpus/)?[\w\-\.]+\.txt)`', cite)
         src=fm.group(1) if fm else None
         if src is None:
             # "ebenda" / "Saha and Bose" / "Abbott": inherit nearest preceding named file in the paragraph
             pstart=t.rfind('\n\n',0,m.start())
-            prev=re.findall(r'`((?:logic/|spacetime/|physics/|computability/)?[\w\-\.]+\.txt)`', t[max(0,pstart):m.start()])
+            prev=re.findall(r'`((?:logic/|spacetime/|physics/|computability/|interlocutors/|kant-corpus/)?[\w\-\.]+\.txt)`', t[max(0,pstart):m.start()])
             if 'ebenda' in cite and prev: src=prev[-1]
             elif 'Saha and Bose' in cite: src='spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt'
             elif 'Abbott' in cite: src='en-kpv-abbott-pg5683.txt'
@@ -128,6 +133,7 @@ def report(key,label):
     for x in bad: print('  MISS', x['file'], '|', x['quote'])
     if bad: fail=True
 report('kant_de','Kant German quotations')
+report('kant_corpus_de','Kant German quotations from the Kant corpus shelf (Religion, Idee, ...)')
 report('shelf_de','Logic/spacetime/physics German quotations (shelf)')
 report('kant_en','Kant English quotations attributed to translations on disk (Abbott etc.)')
 report('shelf_en','Logic/spacetime/physics English quotations (shelf translations)')

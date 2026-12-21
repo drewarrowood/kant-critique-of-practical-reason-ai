@@ -11,16 +11,19 @@ def norm(s):
     s=re.sub(r'\s+([,.;:!?])',r'\1',s)
     return re.sub(r'\s+',' ',s).strip()
 files={os.path.basename(f):open(f,encoding='utf-8').read().split('\n') for f in glob.glob(SRC+'de-*.txt')}
+SHELF='/workspace/kant-likeness/sources/'
+for f in glob.glob(SHELF+'kant-corpus/de-*.txt'):
+    files['kant-corpus/'+os.path.basename(f)]=open(f,encoding='utf-8').read().split('\n')
 ok=bad=noloc=0
 for f in sorted(glob.glob(ROOT+'/**/*.md',recursive=True)):
     t=open(f,encoding='utf-8').read(); cur=None
-    for m in re.finditer(r'`(de-[\w\-\.]+\.txt)`|„(.+?)“', t, flags=re.S):
+    for m in re.finditer(r'`((?:kant-corpus/)?de-[\w\-\.]+\.txt)`|„(.+?)“', t, flags=re.S):
         if m.group(1): cur=m.group(1); continue
         q=norm(m.group(2))
         tail=t[m.end():m.end()+260]
         pm=re.match(r'\s*\(([^)]*)\)', tail)
         cite=pm.group(1) if pm else ''
-        fm=re.search(r'`(de-[\w\-\.]+\.txt)`', cite)
+        fm=re.search(r'`((?:kant-corpus/)?de-[\w\-\.]+\.txt)`', cite)
         lm=re.search(r'L(\d+)(?:[–-](\d+))?', cite)
         if not lm:
             noloc+=1; continue

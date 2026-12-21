@@ -251,3 +251,41 @@ On Drew Arrowood's word “Continue” on 21 December 2026, verified quotations 
 German renderings of the English originals are marked as own translation. No A/B page number is cited.
 
 Still NOT YET FETCHED and not quoted: Gödel 1931 (*Über formal unentscheidbare Sätze … I*, German and English), Turing 1936/37 (*On Computable Numbers*), Church 1936, and Post 1936. Boole 1854 (*Laws of Thought*) is on the shelf but is not quoted in this critique.
+
+---
+
+## 7. Gesprächspartner und Kant-Korpus: Hume (1739), *Religion* (1793), *Idee* (1784) (Regal `/workspace/kant-likeness/sources/`)
+
+Auf Drew Arrowoods »Yes« vom 21. December 2026 [pt18u] wurden geprüfte Anführungen aus Humes *Treatise of Human Nature* (1739), aus der *Religion innerhalb der Grenzen der bloßen Vernunft* (1793) und aus der *Idee zu einer allgemeinen Geschichte in weltbürgerlicher Absicht* (1784) in die Analytik (§ 13) eingearbeitet. Die Pfade `interlocutors/…` und `kant-corpus/…` beziehen sich auf `/workspace/kant-likeness/sources/`. Herkunft, Textgüte und Rechtsstand stehen in `/workspace/kant-likeness/sources/SOURCES-INTERLOCUTORS.md`, `/workspace/kant-likeness/sources/SOURCES-KANT-CORPUS.md` und in den Dateien `SOURCE.txt` und `LICENSE.txt` der beiden Ordner. »L« bezeichnet die Zeile der gespeicherten Datei. Kein OCR.
+
+| Datei | Werk / Ausgabe | Zeilen | SHA-256 | Gebrauch hier |
+|---|---|---|---|---|
+| `interlocutors/hume-1739-treatise-of-human-nature-en-pg4705.txt` | David Hume, *A Treatise of Human Nature* (1739–40), Project Gutenberg #4705, englisch, gemeinfrei | 22.010 | `9ff6a457…b979` | »combat of passion and of reason« (L14359–14360), »slave of the passions« (L14360–14362), Sein und Sollen (L16226–16228); Analytik § 13 |
+| `kant-corpus/de-religion-1793-aa06.txt` | *Die Religion innerhalb der Grenzen der bloßen Vernunft* (1793; 2. Aufl. 1794), AA VI 1–202, Bonner Kant-Korpus, deutsch | 5.571 | `78a36a50…49b2` | Censur in der Vorrede zur ersten Auflage (AA VI 008:04–07, L123–126), radicales Böse (AA VI 019:05, L349; AA VI 032:30–33, L750–753), Umkehrung der Triebfedern (AA VI 036:23–36, L867–880), Revolution der Gesinnung (AA VI 047:22–25, L1187–1190), ethisches gemeines Wesen (AA VI 094:26–29, L2338–2341; AA VI 095:12–16, L2362–2366; Zwang als Widerspruch, AA VI 095:27–30, L2377–2380); Analytik § 13 |
+| `kant-corpus/de-idee-allgemeine-geschichte-1784-aa08.txt` | *Idee zu einer allgemeinen Geschichte in weltbürgerlicher Absicht* (1784), AA VIII 15–31, Bonner Kant-Korpus, deutsch | 525 | `7506e821…28eb` | ungesellige Geselligkeit (AA VIII 020:30–33, L148–151), krummes Holz (AA VIII 023:21–25, L249–253); Analytik § 13 |
+| `kant-corpus/en-idee-universal-history-de-quincey-1824-wikisource.txt` | *Idea of a Universal History on a Cosmopolitical Plan*, übers. Thomas de Quincey (1824), Wikisource, englisch, gemeinfrei | 78 | `eed77523…7912` | krummes Holz (L49), als de Quinceys freie Wiedergabe angeführt, nicht als wörtlicher Kant; Analytik § 13 |
+
+**Berichtigung.** Das Verzeichnis `SOURCES-KANT-CORPUS.md` ordnet die Censur-Stelle AA VI 008:06 (L125) der »Vorrede zur zweiten Auflage« zu. Das ist unrichtig: die Stelle steht in der Vorrede zur ersten Auflage (AA VI 003:01–02, L16–17); die Vorrede zur zweiten Auflage beginnt erst AA VI 012:01–02 (L245–246). Die Analytik § 13 nennt sie entsprechend.
+
+Für die *Religion* liegt keine saubere gemeinfreie englische Übersetzung auf der Arbeitsplatte (nur OCR-Abschriften von Semple 1838); ihre englische Wiedergabe ist als eigene Übersetzung gekennzeichnet. Ebenso sind die englischen Wiedergaben der *Idee* eigene Übersetzungen, wo nicht de Quincey angeführt wird; die deutschen Wiedergaben Humes sind als eigene Übersetzung gekennzeichnet. `verify_quotes.py` liest nun auch `interlocutors/` und `kant-corpus/`. Keine A/B-Seitenzahl wird angeführt.
+
+Auf dem Regal, aber in dieser Kritik noch nicht angeführt: Humes *Enquiry* (1748), Newtons *Principia* (Motte 1846), der Leibniz-Clarke-Briefwechsel (französisch, Janet 1900), Hegels *Glauben und Wissen* (1802), Schopenhauers *Kritik der Kantischen Philosophie*, sowie *Zum ewigen Frieden* (1795), die *Anthropologie* (1798) und die *Jäsche-Logik* (1800). NOT YET FETCHED: saubere gemeinfreie englische Übersetzungen der *Religion*, der *Anthropologie* und der *Jäsche-Logik*; Clarkes englische Fassung des Briefwechsels (1717).
+
+---
+
+## 7. Interlocutors and Kant corpus: Hume (1739), *Religion* (1793), *Idea* (1784) (shelf `/workspace/kant-likeness/sources/`)
+
+On Drew Arrowood's “Yes” of 21 December 2026 [pt18u], verified quotations from Hume's *Treatise of Human Nature* (1739), from *Religion within the Boundaries of Mere Reason* (1793), and from the *Idea for a Universal History with a Cosmopolitan Aim* (1784) were woven into the Analytic (§ 13). The paths `interlocutors/…` and `kant-corpus/…` are relative to `/workspace/kant-likeness/sources/`. Provenance, text quality, and rights status are recorded in `/workspace/kant-likeness/sources/SOURCES-INTERLOCUTORS.md`, `/workspace/kant-likeness/sources/SOURCES-KANT-CORPUS.md`, and in the `SOURCE.txt` and `LICENSE.txt` files of the two folders. "L" denotes the line of the saved file. No OCR.
+
+| File | Work / edition | Lines | SHA-256 | Use here |
+|---|---|---|---|---|
+| `interlocutors/hume-1739-treatise-of-human-nature-en-pg4705.txt` | David Hume, *A Treatise of Human Nature* (1739–40), Project Gutenberg #4705, English, public domain | 22,010 | `9ff6a457…b979` | "combat of passion and of reason" (L14359–14360), "slave of the passions" (L14360–14362), is and ought (L16226–16228); Analytic § 13 |
+| `kant-corpus/de-religion-1793-aa06.txt` | *Religion within the Boundaries of Mere Reason* (1793; 2nd ed. 1794), AA VI 1–202, Bonner Kant-Korpus, German | 5,571 | `78a36a50…49b2` | censorship in the preface to the first edition (AA VI 008:04–07, L123–126), radical evil (AA VI 019:05, L349; AA VI 032:30–33, L750–753), reversal of the incentives (AA VI 036:23–36, L867–880), revolution of the disposition (AA VI 047:22–25, L1187–1190), ethical commonwealth (AA VI 094:26–29, L2338–2341; AA VI 095:12–16, L2362–2366; coercion as contradiction, AA VI 095:27–30, L2377–2380); Analytic § 13 |
+| `kant-corpus/de-idee-allgemeine-geschichte-1784-aa08.txt` | *Idea for a Universal History with a Cosmopolitan Aim* (1784), AA VIII 15–31, Bonner Kant-Korpus, German | 525 | `7506e821…28eb` | unsocial sociability (AA VIII 020:30–33, L148–151), crooked wood (AA VIII 023:21–25, L249–253); Analytic § 13 |
+| `kant-corpus/en-idee-universal-history-de-quincey-1824-wikisource.txt` | *Idea of a Universal History on a Cosmopolitical Plan*, transl. Thomas de Quincey (1824), Wikisource, English, public domain | 78 | `eed77523…7912` | crooked wood (L49), quoted as de Quincey's free rendering, not as Kant verbatim; Analytic § 13 |
+
+**Correction.** The inventory `SOURCES-KANT-CORPUS.md` assigns the censorship passage AA VI 008:06 (L125) to the “preface to the second edition”. This is incorrect: the passage stands in the preface to the first edition (AA VI 003:01–02, L16–17); the preface to the second edition begins only at AA VI 012:01–02 (L245–246). Analytic § 13 names it accordingly.
+
+For *Religion* no clean public-domain English translation is on disk (only OCR copies of Semple 1838); its English rendering is marked as own translation. Likewise the English renderings of the *Idea* are own translations where de Quincey is not quoted; the German renderings of Hume are marked as own translation. `verify_quotes.py` now also reads `interlocutors/` and `kant-corpus/`. No A/B page number is cited.
+
+On the shelf but not yet quoted in this critique: Hume's *Enquiry* (1748), Newton's *Principia* (Motte 1846), the Leibniz–Clarke correspondence (French, Janet 1900), Hegel's *Faith and Knowledge* (1802), Schopenhauer's *Critique of the Kantian Philosophy*, as well as *Perpetual Peace* (1795), the *Anthropology* (1798), and the *Jäsche Logic* (1800). NOT YET FETCHED: clean public-domain English translations of *Religion*, the *Anthropology*, and the *Jäsche Logic*; Clarke's English version of the correspondence (1717).
