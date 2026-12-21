@@ -217,3 +217,37 @@ On Drew Arrowood’s word “Keep fetching and developing” on 20 December 2026
 On disk but not quoted here: the remaining texts of the shelf (Frege 1892, fragment; Russell 1903 and 1897; Dedekind 1901; Hilbert 1902; Cantor 1915; Riemann 1854/1873; Lobachevsky 1891; Poincaré 1905/1913; Einstein 1916 German and English, 1922).
 
 Still NOT YET FETCHED and not quoted: quantum mechanics after 1925, Heisenberg's uncertainty relation, and Bell's theorem (Boltzmann, Clausius, Planck, and Einstein's 1905 light-quanta paper are now on disk and listed above); Clausius 1865 and Planck in German (only the English versions of 1867 and 1914 are on disk); English translations of Boltzmann and of Einstein's light-quanta paper; Frege, *Begriffsschrift* (1879); a public-domain English translation of Frege's *Foundations*.
+
+## 6. Berechenbarkeit und Informationstheorie (Regal `/workspace/kant-likeness/sources/computability/`)
+
+Auf Drew Arrowoods Wort »Continue« am 21. December 2026 wurden geprüfte Anführungen aus Turing (1950) und Shannon (1948) in die Analytik (§ 12) eingearbeitet. Die Pfade `computability/…` gelten relativ zu `/workspace/kant-likeness/sources/`. Herkunft, Textgüte und Rechtsstand sind in `/workspace/kant-likeness/sources/SOURCES-COMPUTABILITY.md` und in `computability/SOURCE.txt` und `computability/LICENSE.txt` verzeichnet. „L“ bezeichnet die Zeile der gespeicherten Datei. Beide Textfassungen sind aus gesetzten PDF-Dateien mit `pdftotext` gewonnen, ohne OCR.
+
+| Datei | Werk / Ausgabe | Zeilen | SHA-256 | Gebrauch hier |
+|---|---|---|---|---|
+| `computability/turing-1950-computing-machinery-and-intelligence-en-depositonce-reprint2026.txt` | A. M. Turing, *Computing Machinery and Intelligence*, Mind 59 (1950), S. 433–460; Nachdruck DepositOnce / TU Berlin 2026, DOI 10.14279/depositonce-26146, englisch | 1233 | `7340f8c0…e957` | Nachahmungsspiel (L29, L36–38, L63), Zufallsglied und freier Wille (L252–253), Einwände aus verschiedenen Unvermögen, darunter "tell right from wrong" (L661–662), Lady Lovelaces Einwand (L768–770), lernende Maschine ohne vorausgesetzte Gefühle (L1078–1079); Analytik § 12 |
+| `computability/shannon-1948-mathematical-theory-of-communication-en-reprint.txt` | C. E. Shannon, *A Mathematical Theory of Communication*, Bell System Technical Journal 27 (1948); neu gesetzter Nachdruck ("Reprinted with corrections"), englisch | 5388 | `295832a7…7bd5` | semantische Seiten für das technische Problem unerheblich (L19–21), Maaß der Wahl und Ungewißheit (L763–764), Entropie (L824); Analytik § 12 |
+
+**Turing 1950, Rechtsstand und Abgrenzung.** Das Repositorium DepositOnce kennzeichnet den Nachdruck mit dem Public Domain Mark 1.0; im Vereinigten Königreich und in der EU ist das Werk seit 1. Januar 2025 gemeinfrei; der Stand in den Vereinigten Staaten ist nicht abschließend geprüft. Angeführt wird ausschließlich Turings eigener Text. Die Zusätze der Herausgeber des Nachdrucks von 2026 (Editor's note L10–17, Angaben L19–22, Herausgebernoten L289, L517, L686, L788, L1202) werden nicht angeführt. Das Sternchen in der Anführung aus L661 gehört zu einer solchen Herausgebernote (L686) und steht nur da, weil die Anführung wortgetreu ist.
+
+**Shannon 1948, Rechtsstand.** Nicht als gemeinfrei bestätigt: 1948 in den Vereinigten Staaten erschienen, Erneuerung des Urheberrechts ungeprüft; der frei herunterladbare Nachdruck trägt keine Lizenzangabe. Darum werden hier nur wenige kurze Stellen des sauberen Fließtextes zu wissenschaftlicher Erörterung angeführt, kein größerer Textauszug, und keine Formeln: in der Textfassung stehen Formelzeichen aus Type-3-Schriften als `[U+00XX]`, und das Minuszeichen erscheint als Komma.
+
+Deutsche Wiedergaben der englischen Vorlagen sind als eigene Übersetzung gekennzeichnet. Keine A/B-Seitenzahl wird angeführt.
+
+Weiterhin NOT YET FETCHED und nicht angeführt: Gödel 1931 (*Über formal unentscheidbare Sätze … I*, deutsch und englisch), Turing 1936/37 (*On Computable Numbers*), Church 1936 und Post 1936. Boole 1854 (*Laws of Thought*) liegt auf dem Regal, wird in dieser Kritik aber nicht angeführt.
+
+## 6. Computability and information theory (shelf `/workspace/kant-likeness/sources/computability/`)
+
+On Drew Arrowood's word “Continue” on 21 December 2026, verified quotations from Turing (1950) and Shannon (1948) were woven into the Analytic (§ 12). The paths `computability/…` are relative to `/workspace/kant-likeness/sources/`. Provenance, text quality, and rights status are recorded in `/workspace/kant-likeness/sources/SOURCES-COMPUTABILITY.md` and in `computability/SOURCE.txt` and `computability/LICENSE.txt`. "L" denotes the line of the saved file. Both text versions were produced from typeset PDF files with `pdftotext`, without OCR.
+
+| File | Work / edition | Lines | SHA-256 | Use here |
+|---|---|---|---|---|
+| `computability/turing-1950-computing-machinery-and-intelligence-en-depositonce-reprint2026.txt` | A. M. Turing, *Computing Machinery and Intelligence*, Mind 59 (1950), pp. 433–460; DepositOnce / TU Berlin reprint 2026, DOI 10.14279/depositonce-26146, English | 1,233 | `7340f8c0…e957` | imitation game (L29, L36–38, L63), random element and free will (L252–253), arguments from various disabilities, including "tell right from wrong" (L661–662), Lady Lovelace's objection (L768–770), learning machine without presupposed feelings (L1078–1079); Analytic § 12 |
+| `computability/shannon-1948-mathematical-theory-of-communication-en-reprint.txt` | C. E. Shannon, *A Mathematical Theory of Communication*, Bell System Technical Journal 27 (1948); re-typeset reprint ("Reprinted with corrections"), English | 5,388 | `295832a7…7bd5` | semantic aspects irrelevant to the engineering problem (L19–21), measure of choice and uncertainty (L763–764), entropy (L824); Analytic § 12 |
+
+**Turing 1950, rights status and demarcation.** The DepositOnce repository marks the reprint with the Public Domain Mark 1.0; in the United Kingdom and the EU the work has been public domain since 1 January 2025; the status in the United States has not been finally checked. Only Turing's own text is quoted. The additions of the editors of the 2026 reprint (Editor's note L10–17, particulars L19–22, editor's notes L289, L517, L686, L788, L1202) are not quoted. The asterisk in the quotation from L661 belongs to such an editor's note (L686) and stands there only because the quotation is verbatim.
+
+**Shannon 1948, rights status.** Not confirmed as public domain: published in the United States in 1948, copyright renewal unchecked; the freely downloadable reprint carries no license statement. Therefore only a few short passages of the clean prose are quoted here for scholarly discussion, no larger excerpt, and no formulas: in the text version formula glyphs from Type 3 fonts appear as `[U+00XX]`, and the minus sign appears as a comma.
+
+German renderings of the English originals are marked as own translation. No A/B page number is cited.
+
+Still NOT YET FETCHED and not quoted: Gödel 1931 (*Über formal unentscheidbare Sätze … I*, German and English), Turing 1936/37 (*On Computable Numbers*), Church 1936, and Post 1936. Boole 1854 (*Laws of Thought*) is on the shelf but is not quoted in this critique.

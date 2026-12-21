@@ -32,12 +32,12 @@ def hits(nq, text):
 raw={}
 for f in sorted(glob.glob(SRC+'*.txt')):
     raw[os.path.basename(f)]=open(f,encoding='utf-8').read()
-for sub in ('logic','spacetime','physics'):
+for sub in ('logic','spacetime','physics','computability'):
     for f in sorted(glob.glob(SHELF+sub+'/*.txt')):
         raw[sub+'/'+os.path.basename(f)]=open(f,encoding='utf-8').read()
 corpus={k:norm(v) for k,v in raw.items()}
-SHELF_PREFIX=('logic/','spacetime/','physics/')
-SHELF_RE=r'logic/|spacetime/|physics/'
+SHELF_PREFIX=('logic/','spacetime/','physics/','computability/')
+SHELF_RE=r'logic/|spacetime/|physics/|computability/'
 def is_shelf(k): return k.startswith(SHELF_PREFIX)
 kant_de=' '.join(v for k,v in corpus.items() if k.startswith('de-'))
 kant_en=' '.join(v for k,v in corpus.items() if k.startswith('en-'))
@@ -71,7 +71,7 @@ for f in files:
             res['kant_de'].append({'file':rel,'quote':q[:90],'ok':True})
         elif hits(nq, shelf_de):
             res['shelf_de'].append({'file':rel,'quote':q[:90],'ok':True,'cite':cite[:120]})
-        elif 'eigene Übersetzung' in before or 'eigene Übersetzung' in cite[:40]:
+        elif 'eigene Übersetzung' in before or 'eigene Übersetzung' in cite[:40] or re.search(r'eigene Übersetzung:\s*$', before):
             res['own_de'].append({'file':rel,'quote':q[:90]})
         else:
             res['shelf_de' if re.search(SHELF_RE, cite) else 'kant_de'].append({'file':rel,'quote':q[:90],'ok':False})
@@ -95,15 +95,15 @@ for f in files:
         if m.group(1) is not None and 'eigene Übersetzung' in t[max(0,t.rfind('\n\n',0,m.start())):m.start()]: continue
         if not re.search(SHELF_RE+r'|Saha and Bose|Lawson|ebenda', cite):
             pstart0=t.rfind('\n\n',0,m.start())
-            if not re.search(r'`(?:logic|spacetime|physics)/', t[max(0,pstart0):m.start()]) or 'ebenda' not in cite: continue
+            if not re.search(r'`(?:logic|spacetime|physics|computability)/', t[max(0,pstart0):m.start()]) or 'ebenda' not in cite: continue
         lm=re.search(r'L(\d+)(?:[–-](\d+))?', cite)
         if not lm: continue
-        fm=re.search(r'`((?:logic/|spacetime/|physics/)?[\w\-\.]+\.txt)`', cite)
+        fm=re.search(r'`((?:logic/|spacetime/|physics/|computability/)?[\w\-\.]+\.txt)`', cite)
         src=fm.group(1) if fm else None
         if src is None:
             # "ebenda" / "Saha and Bose" / "Abbott": inherit nearest preceding named file in the paragraph
             pstart=t.rfind('\n\n',0,m.start())
-            prev=re.findall(r'`((?:logic/|spacetime/|physics/)?[\w\-\.]+\.txt)`', t[max(0,pstart):m.start()])
+            prev=re.findall(r'`((?:logic/|spacetime/|physics/|computability/)?[\w\-\.]+\.txt)`', t[max(0,pstart):m.start()])
             if 'ebenda' in cite and prev: src=prev[-1]
             elif 'Saha and Bose' in cite: src='spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt'
             elif 'Abbott' in cite: src='en-kpv-abbott-pg5683.txt'
