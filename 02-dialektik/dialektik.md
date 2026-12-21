@@ -139,7 +139,7 @@ theorem bridge_contradicts_boundary
 
 Eine Grenze der Formalisirung selbst ist zu nennen: daß die Ideen keine theoretische Bewährung haben, ist hier eine Voraussetzung, die eingesetzt wird, kein Ergebniß. Lean beweist nicht die Grenze der speculativen Vernunft; es hält fest, was aus ihr folgt.
 
-
+**Logik und Postulat.** Noch eine Bemerkung zur Sprache der Formalisirung. Frege nennt die Arithmetik „nur eine weiter ausgebildete Logik“ (`logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt`, L3953). In einer solchen Logik wird das Dasein durch die Frage ausgedrückt, ob eine Aussageform für wenigstens einen Fall gilt. Die Postulate der praktischen Vernunft behaupten aber kein Dasein, das durch eine Anschauung oder durch eine Ableitung aus Begriffen gesichert wäre; sie sind Annahmen in nothwendiger praktischer Rücksicht. Darum kann Lean zeigen, daß ein Postulat unter der genannten Grenze kein Wissen liefert; es kann nicht zeigen, daß das Postulirte dasei, und es soll es nicht zeigen (N1/Hu2).
 ---
 
 # Dialectic
@@ -274,11 +274,11 @@ theorem bridge_contradicts_boundary
 
 One limit of the formalization itself must be named: that the ideas have no theoretical warrant is here a premise that is supplied, not a result. Lean does not prove the boundary of speculative reason; it records what follows from it.
 
-
+**Logic and postulate.** One more remark on the language of the formalization. Frege calls arithmetic "only a further developed logic" (`logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt`, L3953; own translation). In such a logic, existence is expressed by the question whether a propositional form holds for at least one case. But the postulates of practical reason assert no existence that would be secured by an intuition or by a derivation from concepts; they are assumptions in a necessary practical respect. Lean can therefore show that, under the boundary named, a postulate yields no knowledge; it cannot show that what is postulated exists, and it ought not to show it (N1/Hu2).
 ---
 
 ## Hinweis zu den Anführungen / Note on citations
 
-Alle deutschen Anführungen dieses Hauptstücks wurden am 20. December 2026 maschinell wortgetreu gegen `/workspace/kant-seed/sources/` geprüft und mit Dateizeilen (L) belegt. Keine A/B-Randpaginierung wird als geprüft ausgegeben (Hg2). Englische Wiedergaben stammen aus Abbott (`en-kpv-abbott-pg5683.txt`) oder sind als eigene Übersetzung gekennzeichnet.
+Alle deutschen Anführungen dieses Hauptstücks wurden am 20. December 2026 maschinell wortgetreu gegen `/workspace/kant-seed/sources/` geprüft und mit Dateizeilen (L) belegt. Keine A/B-Randpaginierung wird als geprüft ausgegeben (Hg2). Englische Wiedergaben stammen aus Abbott (`en-kpv-abbott-pg5683.txt`) oder sind als eigene Übersetzung gekennzeichnet. Die Anführungen aus dem Regal der neueren Logik und Raumzeit (`/workspace/kant-likeness/sources/`, siehe `SOURCES.md` § 5) wurden ebenso wortgetreu und an der angegebenen Dateizeile geprüft; deutsche Wiedergaben englischer Vorlagen sind als eigene Übersetzung gekennzeichnet.
 
-*All German quotations in this division were checked verbatim by machine on 20 December 2026 against `/workspace/kant-seed/sources/` and located by file lines (L). No A/B marginal pagination is presented as verified (Hg2). English renderings come from Abbott (`en-kpv-abbott-pg5683.txt`) or are marked as own translation.*
+*All German quotations in this division were checked verbatim by machine on 20 December 2026 against `/workspace/kant-seed/sources/` and located by file lines (L). No A/B marginal pagination is presented as verified (Hg2). English renderings come from Abbott (`en-kpv-abbott-pg5683.txt`) or are marked as own translation. The quotations from the shelf of modern logic and spacetime (`/workspace/kant-likeness/sources/`, see `SOURCES.md` § 5) were likewise checked verbatim and at the file line given; German renderings of English originals are marked as own translation.*

@@ -161,3 +161,39 @@ The table in § 3a above lists the German anchors newly cited in the Analytic, D
 5. Jacobi's objection concerning affection by things in themselves.
 6. Forster's and Herder's replies on race (Forster's objections are attested only through Kant's own mention, AA VIII 160:36–37; Herder is named without quotation).
 7. Relevant papers on the alignment of artificial systems (learning from feedback, constitutional AI, preference optimization): NOT YET FETCHED; they are named here only by their generally known procedures and not quoted.
+
+---
+
+## 5. Neuere Logik und Raumzeit (Regal `/workspace/kant-likeness/sources/`)
+
+Auf Drew Arrowoods Wort »Do so.« am 20. December 2026 wurden geprüfte Anführungen aus dem Regal der neueren Logik und der Raumzeit in die Analytik (§ 10, § 11) und die Dialektik (§ 10) eingearbeitet. Die Pfade `logic/…` und `spacetime/…` gelten relativ zu `/workspace/kant-likeness/sources/`. Alle genannten Texte erschienen vor 1931 und sind in den Vereinigten Staaten gemeinfrei; Grundlage und Reinigung sind in `/workspace/kant-likeness/sources/SOURCES-LOGIC-SPACETIME.md` verzeichnet. „L“ bezeichnet die Zeile der gespeicherten Datei.
+
+| Datei | Werk / Ausgabe | Zeilen | SHA-256 | Gebrauch hier |
+|---|---|---|---|---|
+| `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt` | Hermann Minkowski, *Raum und Zeit*, Vortrag Köln 1908 (Sonderabdruck, Teubner 1909), deutsch; deutsche Wikisource | 278 | `771f5e59…b051` | Union von Raum und Zeit (L47), Weltlinie (L59), Eigenzeit (L193); Analytik § 11 |
+| `spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt` | *The Principle of Relativity*, übersetzt von M. N. Saha und S. N. Bose (Calcutta 1920): Einstein 1905 und Minkowski, *Space and Time*, englisch; Project Gutenberg Nr. 66944 | 9.234 | `66c1ec9b…3943` | englische Wiedergabe Minkowskis (L4913–4915, L4964–4969, L5268) und Einsteins 1905 (L1041–1043); Analytik § 11 |
+| `spacetime/einstein-1905-zur-elektrodynamik-bewegter-koerper-de-wikisource.txt` | Albert Einstein, *Zur Elektrodynamik bewegter Körper*, Annalen der Physik 17 (1905), deutsch; deutsche Wikisource | 675 | `7bd8e2bd…eee4` | Relativität der Gleichzeitigkeit (L85); Analytik § 11 |
+| `spacetime/einstein-1920-relativity-special-general-lawson-en-pg30155.txt` | Einstein, *Relativity: The Special and General Theory*, übersetzt von R. W. Lawson (1920), englisch; Project Gutenberg Nr. 30155 | 3.762 | `bbb3b225…ef9` | Relativität der Gleichzeitigkeit (L761–766), im deutschen Theil mit eigener deutscher Übersetzung; Analytik § 11 |
+| `logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt` | Gottlob Frege, *Die Grundlagen der Arithmetik* (Breslau 1884), deutsch; Project Gutenberg Nr. 48312 | 5.035 | `4c332f8f…e63` | Arithmetik als „weiter ausgebildete Logik“ (L3951–3955, L3953); Analytik § 10, Dialektik § 10; englisch nur als eigene Übersetzung |
+| `logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt` | Bertrand Russell, *Introduction to Mathematical Philosophy* (London 1919), englisch; Project Gutenberg Nr. 41654 | 1.699 | `bf98f6a0…18c` | neuere Mathematik gegen die Kantische Theorie (L1079), im deutschen Theil mit eigener deutscher Übersetzung; Analytik § 10 |
+
+Auf der Arbeitsplatte, aber hier nicht angeführt: die übrigen Texte des Regals (Frege 1892, Bruchstück; Russell 1903 und 1897; Dedekind 1901; Hilbert 1902; Cantor 1915; Riemann 1854/1873; Lobatschewski 1891; Poincaré 1905/1913; Einstein 1916 deutsch und englisch, 1922).
+
+Weiterhin NOT YET FETCHED und nicht angeführt: Schriften der Quantenphysik und der statistischen Physik; Frege, *Begriffsschrift* (1879); eine gemeinfreie englische Übersetzung von Freges *Grundlagen*.
+
+## 5. Modern logic and spacetime (shelf `/workspace/kant-likeness/sources/`)
+
+On Drew Arrowood’s word “Do so.” on 20 December 2026, verified quotations from the shelf of modern logic and spacetime were woven into the Analytic (§ 10, § 11) and the Dialectic (§ 10). The paths `logic/…` and `spacetime/…` are relative to `/workspace/kant-likeness/sources/`. All texts named appeared before 1931 and are public domain in the United States; provenance and cleaning are recorded in `/workspace/kant-likeness/sources/SOURCES-LOGIC-SPACETIME.md`. "L" denotes the line of the saved file.
+
+| File | Work / edition | Lines | SHA-256 | Use here |
+|---|---|---|---|---|
+| `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt` | Hermann Minkowski, *Raum und Zeit*, Cologne lecture 1908 (offprint, Teubner 1909), German; German Wikisource | 278 | `771f5e59…b051` | union of space and time (L47), world-line (L59), proper time (L193); Analytic § 11 |
+| `spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt` | *The Principle of Relativity*, translated by M. N. Saha and S. N. Bose (Calcutta 1920): Einstein 1905 and Minkowski, *Space and Time*, English; Project Gutenberg no. 66944 | 9,234 | `66c1ec9b…3943` | English rendering of Minkowski (L4913–4915, L4964–4969, L5268) and of Einstein 1905 (L1041–1043); Analytic § 11 |
+| `spacetime/einstein-1905-zur-elektrodynamik-bewegter-koerper-de-wikisource.txt` | Albert Einstein, *Zur Elektrodynamik bewegter Körper*, Annalen der Physik 17 (1905), German; German Wikisource | 675 | `7bd8e2bd…eee4` | relativity of simultaneity (L85); Analytic § 11 |
+| `spacetime/einstein-1920-relativity-special-general-lawson-en-pg30155.txt` | Einstein, *Relativity: The Special and General Theory*, translated by R. W. Lawson (1920), English; Project Gutenberg no. 30155 | 3,762 | `bbb3b225…ef9` | relativity of simultaneity (L761–766), with the likeness's own German translation in the German half; Analytic § 11 |
+| `logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt` | Gottlob Frege, *Die Grundlagen der Arithmetik* (Breslau 1884), German; Project Gutenberg no. 48312 | 5,035 | `4c332f8f…e63` | arithmetic as "weiter ausgebildete Logik" (L3951–3955, L3953); Analytic § 10, Dialectic § 10; English only as own translation |
+| `logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt` | Bertrand Russell, *Introduction to Mathematical Philosophy* (London 1919), English; Project Gutenberg no. 41654 | 1,699 | `bf98f6a0…18c` | modern mathematics against the Kantian theory (L1079), with the likeness's own German translation in the German half; Analytic § 10 |
+
+On disk but not quoted here: the remaining texts of the shelf (Frege 1892, fragment; Russell 1903 and 1897; Dedekind 1901; Hilbert 1902; Cantor 1915; Riemann 1854/1873; Lobachevsky 1891; Poincaré 1905/1913; Einstein 1916 German and English, 1922).
+
+Still NOT YET FETCHED and not quoted: writings of quantum physics and statistical physics; Frege, *Begriffsschrift* (1879); a public-domain English translation of Frege's *Foundations*.
